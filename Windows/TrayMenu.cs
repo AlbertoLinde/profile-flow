@@ -9,12 +9,20 @@ internal sealed class TrayMenu : ContextMenuStrip {
  [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr window);
  readonly float scale;
  readonly Color muted, hover, line, accent;
- readonly Font title, caption;
- readonly Icon logo;
+ readonly Font title, caption, body;
+ [DllImport("user32.dll")] static extern IntPtr MonitorFromPoint(Point point,uint flags);
+ [DllImport("shcore.dll")] static extern int GetDpiForMonitor(IntPtr monitor,int type,out uint x,out uint y);
+ static float MonitorScale(){
+  uint x,y;
+  try{
+   if(GetDpiForMonitor(MonitorFromPoint(Cursor.Position,2),0,out x,out y)==0 && x>0)return x/96f;
+  }catch(DllNotFoundException){}catch(EntryPointNotFoundException){}
+  using(var g=Graphics.FromHwnd(IntPtr.Zero))return g.DpiX/96f;
+ }
  int Px(int n){return (int)Math.Round(n*scale);}
 
  public TrayMenu(string theme) {
-  using(var g=CreateGraphics())scale=g.DpiX/96f;
+  scale=MonitorScale();
   bool dark=theme=="dark" || (theme=="system" && Convert.ToInt32(Registry.GetValue(
    @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize","AppsUseLightTheme",1))==0);
   BackColor=dark?Color.FromArgb(36,36,40):Color.White;
@@ -27,27 +35,29 @@ internal sealed class TrayMenu : ContextMenuStrip {
    BackColor=SystemColors.Menu;ForeColor=muted=line=SystemColors.MenuText;
    hover=accent=SystemColors.Highlight;
   }
-  title=new Font("Segoe UI",10,FontStyle.Bold);
-  caption=new Font("Segoe UI",8.5f);
-  logo=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+  // Pixel units keep type and geometry on the same monitor's scale.
+  title=new Font("Segoe UI Semibold",Px(14),FontStyle.Regular,GraphicsUnit.Pixel);
+  caption=new Font("Segoe UI",Px(12),FontStyle.Regular,GraphicsUnit.Pixel);
+  body=new Font("Segoe UI",Px(13),FontStyle.Regular,GraphicsUnit.Pixel);
   ShowImageMargin=false;ShowCheckMargin=false;MinimumSize=new Size(Px(266),0);
-  Renderer=new Surface(line);
+  Renderer=new Surface(line,Px(13));
   Padding=new Padding(0,Px(5),0,Px(5));
   AccessibleName="ProfileFlow";
  }
  protected override void Dispose(bool disposing){
-  if(disposing){title.Dispose();caption.Dispose();if(logo!=null)logo.Dispose();}
+  if(disposing){title.Dispose();caption.Dispose();body.Dispose();}
   base.Dispose(disposing);
  }
  sealed class Surface : ToolStripRenderer {
   readonly Color edge;
-  public Surface(Color color){edge=color;}
+  readonly int inset;
+  public Surface(Color color,int padding){edge=color;inset=padding;}
   protected override void OnRenderToolStripBackground(ToolStripRenderEventArgs e){e.Graphics.Clear(e.ToolStrip.BackColor);}
   protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e){
    using(var p=new Pen(edge))e.Graphics.DrawRectangle(p,0,0,e.ToolStrip.Width-1,e.ToolStrip.Height-1);
   }
   protected override void OnRenderSeparator(ToolStripSeparatorRenderEventArgs e){
-   using(var p=new Pen(edge))e.Graphics.DrawLine(p,12,e.Item.Height/2,e.Item.Width-12,e.Item.Height/2);
+   using(var p=new Pen(edge))e.Graphics.DrawLine(p,inset,e.Item.Height/2,e.Item.Width-inset,e.Item.Height/2);
   }
  }
  sealed class Row : ToolStripMenuItem {
@@ -78,11 +88,13 @@ internal sealed class TrayMenu : ContextMenuStrip {
   }
   return item;
  }
- public void Divide(){Items.Add(new ToolStripSeparator());}
- void Pill(Graphics g,Color c,int x,int y,int w,int h){
+ public void Divide(){Items.Add(new ToolStripSeparator{AutoSize=false,Size=new Size(Px(266),Px(9))});}
+ void Pill(Graphics g,Color c,int x,int y,int w,int h,int radius=0){
   using(var path=new GraphicsPath())
   using(var brush=new SolidBrush(c)){
-   path.AddArc(x,y,h,h,90,180);path.AddArc(x+w-h,y,h,h,-90,180);
+   int d=radius>0?2*radius:h;
+   path.AddArc(x,y,d,d,180,90);path.AddArc(x+w-d,y,d,d,270,90);
+   path.AddArc(x+w-d,y+h-d,d,d,0,90);path.AddArc(x,y+h-d,d,d,90,90);
    path.CloseFigure();g.FillPath(brush,path);
   }
  }
@@ -92,10 +104,11 @@ internal sealed class TrayMenu : ContextMenuStrip {
   bool focus=item.Selected||item.Pressed;
   Color ink=focus&&SystemInformation.HighContrast?SystemColors.HighlightText:ForeColor;
   Color sub=focus&&SystemInformation.HighContrast?ink:muted;
-  if(focus)Pill(g,hover,Px(6),0,item.Width-Px(12),item.Height);
-  const TextFormatFlags flags=TextFormatFlags.NoPrefix|TextFormatFlags.SingleLine|TextFormatFlags.VerticalCenter|TextFormatFlags.EndEllipsis;
+  if(focus)Pill(g,hover,Px(6),0,item.Width-Px(12),item.Height,Px(7));
+  const TextFormatFlags flags=TextFormatFlags.NoPadding|TextFormatFlags.NoPrefix|TextFormatFlags.SingleLine|TextFormatFlags.VerticalCenter|TextFormatFlags.EndEllipsis;
   if(item.routing.HasValue){
-   if(logo!=null)g.DrawIcon(logo,new Rectangle(x,cy-Px(14),Px(28),Px(28)));
+   Pill(g,Color.FromArgb(29,29,34),x,cy-Px(14),Px(28),Px(28),Px(7));
+   StatusGlyph.Draw(g,x+Px(5),cy-Px(9),Px(18),Color.White);
    x+=Px(36);
    bool on=item.routing.Value;
    Pill(g,on?accent:muted,right-Px(32),cy-Px(9),Px(32),Px(18));
@@ -108,13 +121,18 @@ internal sealed class TrayMenu : ContextMenuStrip {
    TextRenderer.DrawText(g,p.initial,caption,circle,Color.White,flags|TextFormatFlags.HorizontalCenter);
    x+=Px(28);
   }
-  string hint=item.HasDropDownItems?"›":item.hint;
-  if(!String.IsNullOrEmpty(hint)){
-   TextRenderer.DrawText(g,hint,item.HasDropDownItems?title:caption,new Rectangle(x,0,right-x,item.Height),sub,flags|TextFormatFlags.Right);
-   right-=Px(item.HasDropDownItems?18:62);
+  if(item.HasDropDownItems&&!item.routing.HasValue){
+   using(var pen=new Pen(sub,1.4f*scale)){
+    pen.LineJoin=LineJoin.Round;
+    g.DrawLines(pen,new[]{new Point(right-Px(6),cy-Px(4)),new Point(right-Px(2),cy),new Point(right-Px(6),cy+Px(4))});
+   }
+   right-=Px(18);
+  }else if(!String.IsNullOrEmpty(item.hint)){
+   TextRenderer.DrawText(g,item.hint,caption,new Rectangle(x,0,right-x,item.Height),sub,flags|TextFormatFlags.Right);
+   right-=Px(62);
   }
   int h=item.detail==null?item.Height:Px(21);
-  TextRenderer.DrawText(g,item.Text,item.routing.HasValue?title:Font,new Rectangle(x,item.detail==null?0:Px(5),right-x,h),ink,flags);
+  TextRenderer.DrawText(g,item.Text,item.routing.HasValue?title:body,new Rectangle(x,item.detail==null?0:Px(5),right-x,h),ink,flags);
   if(item.detail!=null)TextRenderer.DrawText(g,item.detail,caption,new Rectangle(x,Px(25),right-x,Px(19)),sub,flags);
  }
  protected override bool ProcessCmdKey(ref Message message,Keys keyData){

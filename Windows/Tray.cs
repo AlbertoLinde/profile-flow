@@ -20,7 +20,17 @@ internal static class StatusGlyph {
     light ? Color.FromArgb(24,24,27) : Color.White;
   using(var bitmap=new Bitmap(size,size))
   using(var g=Graphics.FromImage(bitmap))
-  using(var pen=new Pen(Color.FromArgb(paused ? 130 : 255,ink),1.65f)) {
+  {
+   Draw(g,0,0,size,Color.FromArgb(paused ? 130 : 255,ink));
+   IntPtr handle=bitmap.GetHicon();
+   try {using(var icon=Icon.FromHandle(handle))return (Icon)icon.Clone();}
+   finally {DestroyIcon(handle);}
+  }
+ }
+ public static void Draw(Graphics g,int x,int yOrigin,int size,Color color){
+  var state=g.Save();
+  g.TranslateTransform(x,yOrigin);
+  using(var pen=new Pen(color,1.65f)) {
    g.SmoothingMode=SmoothingMode.AntiAlias;
    g.ScaleTransform(size/16f,size/16f);
    pen.StartCap=pen.EndCap=LineCap.Round;pen.LineJoin=LineJoin.Round;
@@ -31,10 +41,8 @@ internal static class StatusGlyph {
     g.DrawLines(pen,new[]{new PointF(9,8+sign*2.3f),new PointF(10.5f,y),new PointF(14,y)});
     g.DrawLines(pen,new[]{new PointF(12,y-1.9f),new PointF(14,y),new PointF(12,y+1.9f)});
    }
-   IntPtr handle=bitmap.GetHicon();
-   try {using(var icon=Icon.FromHandle(handle))return (Icon)icon.Clone();}
-   finally {DestroyIcon(handle);}
   }
+  g.Restore(state);
  }
 }
 
