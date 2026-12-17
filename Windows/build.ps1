@@ -16,6 +16,20 @@ try {
     if ($env:SWIFT_ENGINE -eq '1') {
         $options += @('/define:SWIFT_ENGINE','..\SwiftBridge\SwiftMatch.cs')
     }
-    & $compiler @options Host.cs Engine.cs Tray.cs DefaultBrowser.cs
+    $info = $null
+    if ($env:PF_VERSION) {
+        if ($env:PF_VERSION -notmatch '^[0-9]{1,4}\.[0-9]{1,4}(\.[0-9]{1,4})?$') { throw 'Invalid version' }
+        $info = Join-Path ([IO.Path]::GetTempPath()) ("ProfileFlow-{0}.cs" -f [Guid]::NewGuid())
+        $version = $env:PF_VERSION
+        @"
+using System.Reflection;
+[assembly: AssemblyVersion("$version")]
+[assembly: AssemblyInformationalVersion("$version")]
+[assembly: AssemblyProduct("ProfileFlow")]
+"@ | Set-Content -LiteralPath $info -Encoding UTF8
+        $options += $info
+    }
+    try { & $compiler @options Host.cs Engine.cs Tray.cs DefaultBrowser.cs }
+    finally { if ($info) { Remove-Item -LiteralPath $info } }
     if ($LASTEXITCODE -ne 0) { throw 'Windows client compilation failed.' }
 } finally { Pop-Location }

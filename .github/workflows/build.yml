@@ -1,13 +1,45 @@
 name: ProfileFlow
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: Optional version for a packaging rehearsal (no publication)
+        type: string
+        required: false
   push:
     branches: [main]
+    tags: ['v*']
     paths-ignore: ["docs/**", "**.md"]
 permissions:
   contents: read
 jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: version
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          version="$REQUESTED"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            git merge-base --is-ancestor HEAD origin/main
+            version="${GITHUB_REF_NAME#v}"
+            [[ "$GITHUB_REF_NAME" == "v$version" && -n "$version" ]]
+          elif [[ -z "$version" ]]; then
+            version=$(sed -n 's/.*MARKETING_VERSION = \([^;]*\);.*/\1/p' ProfileFlow.xcodeproj/project.pbxproj | sort -u)
+          fi
+          [[ "$version" =~ ^(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,3})(\.(0|[1-9][0-9]{0,3}))?$ ]] || exit 1
+          echo "version=$version" >> "$GITHUB_OUTPUT"
   mac:
+    needs: metadata
+    env:
+      PF_VERSION: ${{ needs.metadata.outputs.version }}
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +62,9 @@ jobs:
           path: dist/
           if-no-files-found: error
   windows-core:
+    needs: metadata
+    env:
+      PF_VERSION: ${{ needs.metadata.outputs.version }}
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
@@ -49,4 +84,69 @@ jobs:
           node Windows/ViewsTests.cjs
       - run: node Windows/EmbeddedTests.cjs
       - run: ./SwiftBridge/Build.ps1
+      - name: Package the standalone Windows build
+        shell: pwsh
+        run: |
+          $version = (Get-Item Windows/ProfileFlow.exe).VersionInfo.ProductVersion
+          if ($version -ne $env:PF_VERSION) { throw "Unexpected version $version" }
+          Compress-Archive -LiteralPath Windows/ProfileFlow.exe -DestinationPath ProfileFlow-Windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProfileFlow-Windows
+          path: ProfileFlow-Windows-x64.zip
+          if-no-files-found: error
+  package:
+    needs: [metadata, mac, windows-core]
+    runs-on: ubuntu-latest
+    env:
+      PF_VERSION: ${{ needs.metadata.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ProfileFlow-*
+          merge-multiple: true
+      - name: Verify the archives and generated cask
+        run: |
+          unzip -tq ProfileFlow-macOS.zip
+          unzip -tq ProfileFlow-Windows-x64.zip
+          test "$(unzip -Z1 ProfileFlow-Windows-x64.zip)" = ProfileFlow.exe
+          sha256sum --check ProfileFlow-macOS.zip.sha256
+          grep -F "version \"$PF_VERSION\"" Casks/profileflow.rb
+          grep -F "$(cut -d' ' -f1 ProfileFlow-macOS.zip.sha256)" Casks/profileflow.rb
+          sha256sum ProfileFlow-macOS.zip ProfileFlow-Windows-x64.zip > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: |
+            ProfileFlow-macOS.zip
+            ProfileFlow-Windows-x64.zip
+            SHA256SUMS.txt
+          if-no-files-found: error
+  publish:
+    needs: package
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.repository == 'AlbertoLinde/profile-flow'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release-${{ github.ref }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+      - name: Publish only verified files for this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          tag="$GITHUB_REF_NAME"
+          cat > notes.md <<'NOTES'
+          Download the ZIP for your platform. The macOS build is ad hoc signed and has not been notarized. The Windows executable is unsigned.
+
+          [Installation and Homebrew](https://github.com/AlbertoLinde/profile-flow#install) · [Guía en español](https://github.com/AlbertoLinde/profile-flow/blob/main/docs/Guia.md)
+          NOTES
+          gh release create "$tag" --verify-tag --draft --title "ProfileFlow $tag" \
+            --notes-file notes.md --generate-notes ProfileFlow-macOS.zip ProfileFlow-Windows-x64.zip SHA256SUMS.txt
+          gh release edit "$tag" --draft=false
 
