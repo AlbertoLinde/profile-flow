@@ -10,7 +10,7 @@ Open work links in your work profile and keep personal tabs in your own browser.
 
 | Choose a profile | Reopen the last link |
 | --- | --- |
-| ![Profile picker with the workspace rule selected](docs/Picker.png) | ![Tray menu with a shortcut to reopen the last link](docs/MenuBar.png) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/PickerDark.png"><img alt="Profile picker with the workspace rule selected" src="docs/Picker.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/MenuBarDark.png"><img alt="Tray menu with a shortcut to reopen the last link" src="docs/MenuBar.png"></picture> |
 
 These screenshots use the Windows interface with demonstration profiles. Choose **Open once** to leave your rules unchanged. To remember a choice, select a domain, subdomain, path or exact URL. The most specific rule wins.
 
@@ -26,9 +26,9 @@ In **Settings → General → When no rule matches**, select **Only ask with Alt
 <details>
 <summary>View rules and browser profiles</summary>
 
-![Manage saved routing rules](docs/Rules.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/RulesDark.png"><img alt="Manage saved routing rules" src="docs/Rules.png"></picture>
 
-![Manage detected browser profiles](docs/Profiles.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/ProfilesDark.png"><img alt="Manage detected browser profiles" src="docs/Profiles.png"></picture>
 
 </details>
 
