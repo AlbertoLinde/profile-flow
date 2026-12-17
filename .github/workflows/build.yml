@@ -18,6 +18,7 @@ jobs:
           ruby -c .derived/Casks/profileflow.rb
           bash Homebrew/install.sh --built
           codesign --verify --deep --strict /Applications/ProfileFlow.app
+          swift Homebrew/LaunchCheck.swift
           brew uninstall --cask local/profileflow/profileflow
           test ! -e /Applications/ProfileFlow.app
           mkdir -p dist/Casks
@@ -46,5 +47,6 @@ jobs:
           node node_modules/playwright-core/cli.js install chromium
           if ($LASTEXITCODE) { exit 1 }
           node Windows/ViewsTests.cjs
+      - run: node Windows/EmbeddedTests.cjs
       - run: ./SwiftBridge/Build.ps1
 
