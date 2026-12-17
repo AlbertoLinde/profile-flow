@@ -1,37 +1,44 @@
-// Run on a clean macOS CI worker after installing the cask.
+// Execute the actual installed binary on an isolated macOS runner. Observe
+// only its own windows. No Accessibility permission or real URL is needed.
 import AppKit
 
-let bundleID = "com.albertolinde.ProfileFlow"
-let appURL = URL(fileURLWithPath: "/Applications/ProfileFlow.app")
-guard NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).isEmpty
-else { fatalError("Expected a clean runner") }
-
-let config = NSWorkspace.OpenConfiguration()
-config.activates = false
-var launched: NSRunningApplication?
-NSWorkspace.shared.openApplication(at: appURL, configuration: config) { running, error in
-    if let error { fatalError(error.localizedDescription) }
-    launched = running
+let binary = URL(fileURLWithPath: "/Applications/ProfileFlow.app/Contents/MacOS/ProfileFlow")
+let child = Process()
+child.executableURL = binary
+try child.run()
+let pid = child.processIdentifier
+print("Launched installed ProfileFlow with PID \(pid)")
+func hasWelcomeWindow() -> Bool {
+    let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
+    let rows = list as? [[String: Any]] ?? []
+    return rows.contains { row in
+        guard row[kCGWindowOwnerPID as String] as? Int32 == pid,
+              let bounds = row[kCGWindowBounds as String] as? [String: Any],
+              let w = bounds["Width"] as? Double, let h = bounds["Height"] as? Double
+        else { return false }
+        return w >= 650 && h >= 450
+    }
 }
-func wait(_ interval: TimeInterval) {
-    RunLoop.main.run(until: Date().addingTimeInterval(interval))
+func observe() -> Bool {
+    let deadline = Date().addingTimeInterval(45)
+    while child.isRunning && Date() < deadline {
+        if hasWelcomeWindow() {
+            Thread.sleep(forTimeInterval: 3)
+            return child.isRunning && hasWelcomeWindow()
+        }
+        Thread.sleep(forTimeInterval: 0.25)
+    }
+    return false
 }
-for _ in 0..<150 {
-    if launched != nil { break }
-    wait(0.2)
+let visible = observe()
+if !child.isRunning {
+    print("Unexpected exit status \(child.terminationStatus)")
+    exit(1)
 }
-guard let app = launched else { fatalError("Launch timed out") }
-guard app.bundleIdentifier == bundleID else { fatalError("Wrong bundle") }
-for _ in 0..<100 {
-    if app.isFinishedLaunching || app.isTerminated { break }
-    wait(0.2)
+child.terminate()
+child.waitUntilExit()
+guard visible else {
+    print("No visible ProfileFlow welcome window on the macOS desktop")
+    exit(1)
 }
-wait(3)
-guard app.isFinishedLaunching, !app.isTerminated else { fatalError("Startup failed") }
-print("ProfileFlow launched from Applications and stayed running")
-guard app.terminate() else { fatalError("Quit failed") }
-for _ in 0..<50 {
-    if app.isTerminated { break }
-    wait(0.2)
-}
-guard app.isTerminated else { fatalError("Process did not exit") }
+print("Installed ProfileFlow displayed its welcome window and stayed running")
