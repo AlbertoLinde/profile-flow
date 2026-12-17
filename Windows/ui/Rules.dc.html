@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="ProfileFlow.ico"><style>body{margin:0}button:focus-visible,a:focus-visible{outline:2px solid #5B5BD6!important;outline-offset:-2px} @media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+<meta charset="utf-8">
+<title>Rules</title><script src="bridge.js"></script>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<style>pf-table{display:table}pf-thead{display:table-header-group}pf-tbody{display:table-row-group}pf-tr{display:table-row}pf-th,pf-td{display:table-cell;vertical-align:middle}</style></head>
+<body>
+<x-dc>
+<helmet>
+
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; display: flex; flex-wrap: wrap; background: {{ t.win }}; color: {{ t.text }}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; box-sizing: border-box">
+  <nav aria-label="Sections" style="flex: 1 1 200px; max-width: 220px; background: {{ t.side }}; border-right: 1px solid {{ t.border }}; display: flex; flex-direction: column; padding: 16px 10px 12px; box-sizing: border-box">
+    <div aria-hidden="true" style="display: flex; gap: 8px; padding: 0 6px; margin-bottom: 26px">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span>
+    </div>
+    <a href="Rules.dc.html" aria-current="page" style="height: 30px; display: flex; align-items: center; gap: 9px; padding: 0 8px; border-radius: 6px; background: {{ t.navSel }}; color: {{ t.text }}; text-decoration: none; font-size: 13px; font-weight: 500">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="color: {{ t.accentText }}"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+      <span style="flex: 1">Rules</span><span style="font-size: 12px; color: {{ t.text3 }}">{{ ruleCount }}</span>
+    </a>
+    <a href="Profiles.dc.html" style="height: 30px; display: flex; align-items: center; gap: 9px; padding: 0 8px; border-radius: 6px; color: {{ t.text }}; text-decoration: none; font-size: 13px">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="color: {{ t.text2 }}"><circle cx="8" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M3 13.5c.8-2.4 2.7-3.5 5-3.5s4.2 1.1 5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
+      <span style="flex: 1">Profiles</span><span style="font-size: 12px; color: {{ t.text3 }}">{{ visibleCount }}</span>
+    </a>
+    <div style="flex: 1"></div>
+    <div style="display: flex; align-items: center; gap: 8px; padding: 8px; font-size: 12.5px">
+      <span style="width: 7px; height: 7px; border-radius: 50%; background: {{ routeDot }}"></span>
+      <span style="flex: 1; color: {{ t.text2 }}">{{ routeText }}</span>
+      <button type="button" onClick="{{ toggleRouting }}" aria-pressed="{{ routing }}" aria-label="Automatic routing" style="width: 28px; height: 17px; border-radius: 9px; border: 0; padding: 2px; background: {{ routeSw }}; display: flex; justify-content: {{ routeJustify }}; cursor: default; box-sizing: border-box"><span style="width: 13px; height: 13px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.25)"></span></button>
+    </div>
+    <a href="Settings.dc.html" style="height: 30px; display: flex; align-items: center; gap: 9px; padding: 0 8px; border-radius: 6px; color: {{ t.text2 }}; text-decoration: none; font-size: 13px">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
+      Settings
+    </a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; position: relative">
+    <div style="height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid {{ t.border }}; flex-wrap: wrap">
+      <h1 style="margin: 0; font-size: 15px; font-weight: 600">Rules</h1>
+      <div style="flex: 1"></div>
+      <label style="display: flex; align-items: center; gap: 6px; height: 28px; width: 240px; padding: 0 6px 0 8px; border-radius: 7px; background: {{ t.field }}; box-sizing: border-box; color: {{ t.text3 }}">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M10.5 10.5 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        <input type="search" aria-label="Search rules" placeholder="Search rules or profiles" value="{{ q }}" onChange="{{ onSearch }}" style="flex: 1; min-width: 0; border: 0; background: transparent; outline: none; font: inherit; font-size: 13px; color: {{ t.text }}">
+        <span style="font-size: 10.5px; height: 18px; padding: 0 5px; border-radius: 4px; background: {{ t.win }}; border: 1px solid {{ t.border }}; color: {{ t.text2 }}; display: inline-flex; align-items: center; box-sizing: border-box">Ctrl+F</span>
+      </label>
+      <button type="button" onClick="{{ openAdd }}" style="height: 28px; padding: 0 12px 0 9px; border: 0; border-radius: 7px; background: {{ t.accent }}; color: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 500; display: flex; align-items: center; gap: 6px; cursor: default">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        Add rule
+      </button>
+    </div>
+    <p style="margin: 0; padding: 14px 20px 6px; font-size: 12.5px; color: {{ t.text3 }}">Rules are learned when you pick a profile — you rarely need to add one yourself. The most specific match wins.</p>
+
+    <div style="padding: 0 12px 24px; overflow-x: auto">
+      <pf-table style="width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0; overflow: clip; font-size: 13px">
+        <pf-thead>
+          <pf-tr>
+            <pf-th scope="col" style="width: 42%; text-align: left; font-size: 11.5px; font-weight: 500; padding: 8px 10px; border-bottom: 1px solid rgba(120,120,130,.22)"><span style="color: {{ t.text3 }}">Pattern</span></pf-th>
+            <pf-th scope="col" style="width: 26%; text-align: left; font-size: 11.5px; font-weight: 500; padding: 8px 10px; border-bottom: 1px solid rgba(120,120,130,.22)"><span style="color: {{ t.text3 }}">Opens in</span></pf-th>
+            <pf-th scope="col" style="width: 14%; text-align: left; font-size: 11.5px; font-weight: 500; padding: 8px 10px; border-bottom: 1px solid rgba(120,120,130,.22)"><span style="color: {{ t.text3 }}">Match</span></pf-th>
+            <pf-th scope="col" style="width: 9%; text-align: left; font-size: 11.5px; font-weight: 500; padding: 8px 10px; border-bottom: 1px solid rgba(120,120,130,.22)"><span style="color: {{ t.text3 }}">Enabled</span></pf-th>
+            <pf-th scope="col" style="width: 9%; text-align: right; font-size: 11.5px; font-weight: 500; padding: 8px 10px; border-bottom: 1px solid rgba(120,120,130,.22)"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></pf-th>
+          </pf-tr>
+        </pf-thead>
+        <pf-tbody>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+            <pf-tr tabIndex="0" data-id="{{ r.id }}">
+              <pf-td style="padding: 8px 10px; border-bottom: 1px solid {{ r.t.border }}">
+                <div style="display: flex; align-items: center; gap: 10px; min-width: 0; opacity: {{ r.op }}">
+                  <span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; background: {{ r.favBg }}; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{ r.fav }}</span>
+                  <div style="min-width: 0">
+                    <div style="font-size: 13px; font-weight: 500; color: {{ r.t.text }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.pattern }}</div>
+                    <div style="font-size: 11.5px; color: {{ r.t.text3 }}">{{ r.origin }}</div>
+                  </div>
+                </div>
+              </pf-td>
+              <pf-td style="padding: 8px 10px; border-bottom: 1px solid {{ r.t.border }}">
+                <div style="display: flex; align-items: center; gap: 8px; opacity: {{ r.op }}">
+                  <span style="width: 20px; height: 20px; border-radius: 50%; background: {{ r.pColor }}; color: #FFFFFF; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{ r.pInitial }}</span>
+                  <span style="color: {{ r.t.text }}; white-space: nowrap">{{ r.pName }}</span>
+                  <span style="color: {{ r.t.text3 }}; font-size: 12px">{{ r.pBrowser }}</span>
+                </div>
+              </pf-td>
+              <pf-td style="padding: 8px 10px; border-bottom: 1px solid {{ r.t.border }}">
+                <span style="display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 5px; border: 1px solid {{ r.t.border }}; font-size: 11.5px; color: {{ r.t.text2 }}; white-space: nowrap; opacity: {{ r.op }}">{{ r.typeLabel }}</span>
+              </pf-td>
+              <pf-td style="padding: 8px 10px; border-bottom: 1px solid {{ r.t.border }}">
+                <button type="button" onClick="{{ r.toggle }}" aria-pressed="{{ r.on }}" aria-label="Enable rule for {{ r.pattern }}" style="width: 32px; height: 20px; border-radius: 10px; border: 0; padding: 2px; background: {{ r.swBg }}; display: flex; justify-content: {{ r.swJustify }}; cursor: default; box-sizing: border-box"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.25)"></span></button>
+              </pf-td>
+              <pf-td style="padding: 8px 6px 8px 10px; border-bottom: 1px solid {{ r.t.border }}">
+                <div style="display: flex; justify-content: flex-end; gap: 2px">
+                  <button type="button" onClick="{{ r.edit }}" aria-label="Edit rule for {{ r.pattern }}" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: {{ r.t.text3 }}; display: flex; align-items: center; justify-content: center; cursor: default; padding: 0"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg></button>
+                  <button type="button" onClick="{{ r.del }}" aria-label="Delete rule for {{ r.pattern }}" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: {{ r.t.text3 }}; display: flex; align-items: center; justify-content: center; cursor: default; padding: 0"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                </div>
+              </pf-td>
+            </pf-tr>
+          </sc-for>
+        </pf-tbody>
+      </pf-table>
+      <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 48px 0; text-align: center; font-size: 13px; color: {{ t.text3 }}">No rules match “{{ q }}”. New rules appear here as you open links.</div>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; height: 36px; padding: 0 8px 0 14px; border-radius: 9px; background: {{ t.text }}; color: {{ t.win }}; font-size: 12.5px; box-shadow: {{ t.shadow }}; white-space: nowrap">
+        Deleted {{ toastPattern }}
+        <button type="button" onClick="{{ undo }}" style="height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: {{ t.win }}; font: inherit; font-size: 12.5px; font-weight: 600; cursor: default">Undo</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; inset: 0; background: {{ t.scrim }}; display: flex; justify-content: center; align-items: flex-start; padding-top: 52px">
+        <section aria-label="{{ sheetTitle }}" style="width: 440px; max-width: calc(100% - 32px); background: {{ t.win }}; border-radius: 12px; box-shadow: {{ t.shadow }}; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+          <div>
+            <h2 style="margin: 0; font-size: 15px; font-weight: 600">{{ sheetTitle }}</h2>
+            <p style="margin: 4px 0 0; font-size: 12.5px; color: {{ t.text3 }}">Links that match open straight in the chosen profile.</p>
+          </div>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 500; color: {{ t.text2 }}">
+            Pattern
+            <input type="text" value="{{ sheetPattern }}" onChange="{{ onPattern }}" placeholder="e.g. github.com/northwind-io/*" style="height: 30px; padding: 0 10px; border-radius: 7px; border: 1px solid {{ t.borderStrong }}; background: {{ t.win }}; color: {{ t.text }}; font-family: 'SF Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; outline: none; box-sizing: border-box">
+          </label>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 500; color: {{ t.text2 }}">Match</span>
+            <div style="display: flex; padding: 2px; background: {{ t.field }}; border-radius: 7px; gap: 2px">
+              <sc-for list="{{ sheetTypes }}" as="o" hint-placeholder-count="4">
+                <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="flex: 1; height: 24px; border: 0; border-radius: 5px; font: inherit; font-size: 12px; font-weight: {{ o.weight }}; background: {{ o.bg }}; color: {{ o.fg }}; box-shadow: {{ o.shadow }}; cursor: default">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 12px; font-weight: 500; color: {{ t.text2 }}; margin-bottom: 2px">Open in</span>
+            <div style="max-height: min(240px,40vh); overflow-y: auto"><sc-for list="{{ sheetProfiles }}" as="p" hint-placeholder-count="5">
+              <button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="width: 100%; height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-radius: 7px; border: 0; background: {{ p.bg }}; color: {{ p.t.text }}; font: inherit; font-size: 13px; text-align: left; cursor: default">
+                <span style="width: 20px; height: 20px; border-radius: 50%; background: {{ p.color }}; color: #FFFFFF; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ p.initial }}</span>
+                <span style="flex: 1">{{ p.name }} <span style="color: {{ p.t.text3 }}; font-size: 12px">{{ p.browser }}</span></span>
+                <span style="width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; border: {{ p.radio }}; background: {{ p.t.win }}"></span>
+              </button>
+            </sc-for></div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px">
+            <sc-if value="{{ sheetIsEdit }}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{ sheetDelete }}" style="height: 28px; padding: 0 4px; border: 0; background: none; color: {{ t.danger }}; font: inherit; font-size: 12.5px; cursor: default">Delete rule</button>
+            </sc-if>
+            <div style="flex: 1"></div>
+            <button type="button" onClick="{{ closeSheet }}" style="height: 28px; padding: 0 12px; border-radius: 7px; border: 1px solid {{ t.borderStrong }}; background: {{ t.win }}; color: {{ t.text }}; font: inherit; font-size: 12.5px; cursor: default">Cancel</button>
+            <button type="button" onClick="{{ saveSheet }}" disabled="{{ saveDisabled }}" style="height: 28px; padding: 0 12px; border-radius: 7px; border: 0; background: {{ t.accent }}; color: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 500; opacity: {{ saveOpacity }}; cursor: default">Save rule</button>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1120,"height":810}}'>
+const THEMES = {
+  light: { desk:'#E4E4E8', win:'#FFFFFF', side:'#F6F6F7', sel:'#ECECFB', navSel:'#E7E7EB', hover:'#F1F1F3', border:'#E6E6E9', borderStrong:'#D4D4D9', text:'#18181B', text2:'#52525B', text3:'#6B6B75', accent:'#5B5BD6', accentText:'#4747C2', field:'#EFEFF2', kbd:'#F4F4F5', segOn:'#FFFFFF', segShadow:'0 0 0 0.5px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.08)', shadow:'0 0 0 0.5px rgba(0,0,0,.12), 0 18px 48px rgba(0,0,0,.16)', swOff:'#D9D9DE', green:'#16A34A', amber:'#D97706', danger:'#DC2626', scrim:'rgba(24,24,27,.18)' },
+  dark: { desk:'#0F0F11', win:'#1C1C1F', side:'#17171A', sel:'#2B2B47', navSel:'#2A2A2F', hover:'#26262A', border:'#2D2D32', borderStrong:'#3C3C43', text:'#EDEDEF', text2:'#B4B4BC', text3:'#8E8E98', accent:'#5E5EE0', accentText:'#A9A9F8', field:'#26262A', kbd:'#29292E', segOn:'#3A3A41', segShadow:'none', shadow:'0 0 0 0.5px rgba(255,255,255,.1), 0 18px 56px rgba(0,0,0,.55)', swOff:'#3F3F46', green:'#22C55E', amber:'#F59E0B', danger:'#F87171', scrim:'rgba(0,0,0,.45)' }
+};
+const PROFILES = PF.profiles;
+const TYPES = [ { id:'domain', label:'Domain' }, { id:'subdomain', label:'Subdomain' }, { id:'path', label:'Path' }, { id:'exact', label:'Exact URL' } ];
+const RULES = PF.rows();
+class Component extends DCLogic {
+  setState(patch,cb){ if(PF.commit(this,patch)!==false) super.setState(patch,cb) }
+  renderVals(){ return PF.render(this,this.original()) }
+  s() { return Object.assign({ rules: RULES, q: '', sheet: null, toast: null, routing: !PF.d.pause }, this.state || {}); }
+  setRule(i, patch) { const rules = this.s().rules.slice(); rules[i] = { ...rules[i], ...patch }; this.setState({ rules }); }
+  del(i) { const st = this.s(); const rules = st.rules.slice(); const [gone] = rules.splice(i, 1); this.setState({ rules, toast: { rule: gone, i }, sheet: null }); }
+  setSheet(patch) { this.setState({ sheet: { ...this.s().sheet, ...patch } }); }
+  original() {
+    const t = (PF.dark()) ? THEMES.dark : THEMES.light;
+    const s = this.s();
+    const q = s.q.trim().toLowerCase();
+    const rows = s.rules.map((r, i) => ({ r, i })).filter(({ r }) => !q || r.pattern.toLowerCase().includes(q) || (PROFILES[r.profile]||PF.missing).name.toLowerCase().includes(q)).map(({ r, i }) => {
+      const p = PROFILES[r.profile] || PF.missing;
+      return { ...r, t, pName: p.name, pBrowser: p.browser, pColor: p.color, pInitial: p.initial,
+        typeLabel: TYPES.find(x => x.id === r.type).label, op: r.on ? 1 : 0.6,
+        swBg: r.on ? t.accent : t.swOff, swJustify: r.on ? 'flex-end' : 'flex-start',
+        toggle: () => this.setRule(i, { on: !this.s().rules[i].on }),
+        edit: () => this.setState({ sheet: { mode: 'edit', i, pattern: r.pattern, type: r.type, profile: r.profile } }),
+        del: () => this.del(i) };
+    });
+    const sh = s.sheet;
+    return {
+      t, rows, q: s.q, noResults: rows.length === 0, ruleCount: String(s.rules.length),
+      routing: s.routing, routeDot: s.routing ? t.green : t.amber, routeText: s.routing ? 'Routing on' : 'Routing paused',
+      routeSw: s.routing ? t.accent : t.swOff, routeJustify: s.routing ? 'flex-end' : 'flex-start',
+      toggleRouting: () => this.setState({ routing: !this.s().routing }),
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      toastOn: !!s.toast, toastPattern: s.toast ? s.toast.rule.pattern : '',
+      undo: () => { const st = this.s(); const rules = st.rules.slice(); rules.splice(st.toast.i, 0, st.toast.rule); this.setState({ rules, toast: null }); },
+      openAdd: () => this.setState({ sheet: { mode: 'add', pattern: '', type: 'domain', profile: 0 }, toast: null }),
+      sheetOpen: !!sh, sheetIsEdit: !!sh && sh.mode === 'edit', sheetTitle: sh && sh.mode === 'edit' ? 'Edit rule' : 'New rule',
+      sheetPattern: sh ? sh.pattern : '',
+      onPattern: (e) => this.setSheet({ pattern: e.target.value }),
+      sheetTypes: TYPES.map(o => { const on = !!sh && sh.type === o.id; return { ...o, on, bg: on ? t.segOn : 'transparent', fg: on ? t.text : t.text2, weight: on ? 600 : 500, shadow: on ? t.segShadow : 'none', pick: () => this.setSheet({ type: o.id }) }; }),
+      sheetProfiles: PROFILES.map((p, i) => { const on = !!sh && sh.profile === i; return { ...p, t, on, bg: on ? t.sel : 'transparent', radio: on ? '4px solid ' + t.accent : '1px solid ' + t.borderStrong, pick: () => this.setSheet({ profile: i }) }; }),
+      saveDisabled: !sh || !sh.pattern.trim() || !PROFILES[sh.profile], saveOpacity: (!sh || !sh.pattern.trim()) ? 0.45 : 1,
+      closeSheet: () => this.setState({ sheet: null }),
+      sheetDelete: () => this.del(this.s().sheet.i),
+      saveSheet: () => {
+        const st = this.s(); const x = st.sheet; if (!x || !x.pattern.trim()) return;
+        const rules = st.rules.slice();
+        if (x.mode === 'edit') rules[x.i] = { ...rules[x.i], pattern: x.pattern.trim(), type: x.type, profile: x.profile };
+        else { const host = x.pattern.trim().replace(/^https?:\/\//, ''); rules.unshift({ pattern: x.type==='exact'?x.pattern.trim():host, type: x.type, profile: x.profile, on: true, origin: 'Added manually', fav: host[0].toUpperCase(), favBg: '#52525B' }); }
+        this.setState({ rules, sheet: null, q: '' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

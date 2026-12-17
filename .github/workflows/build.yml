@@ -1,0 +1,50 @@
+name: ProfileFlow
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**.md"]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test Homebrew/cask.test.cjs
+      - run: bash build-mac.sh
+      - name: Check Homebrew installation on the runner
+        run: |
+          ruby -c .derived/Casks/profileflow.rb
+          bash Homebrew/install.sh --built
+          codesign --verify --deep --strict /Applications/ProfileFlow.app
+          brew uninstall --cask local/profileflow/profileflow
+          test ! -e /Applications/ProfileFlow.app
+          mkdir -p dist/Casks
+          cp .derived/Casks/profileflow.rb dist/Casks/
+          cp ProfileFlow-macOS.zip ProfileFlow-macOS.zip.sha256 dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProfileFlow-macOS
+          path: dist/
+          if-no-files-found: error
+  windows-core:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SwiftyLab/setup-swift@v1.14.2
+        with:
+          swift-version: "6.1.2"
+      - run: ./Windows/build.ps1
+      - run: node Windows/MatcherTests.cjs
+      - run: node Windows/HostTests.cjs Windows/ProfileFlow.exe
+      - name: Test the six Windows views
+        shell: pwsh
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          if ($LASTEXITCODE) { exit 1 }
+          node node_modules/playwright-core/cli.js install chromium
+          if ($LASTEXITCODE) { exit 1 }
+          node Windows/ViewsTests.cjs
+      - run: ./SwiftBridge/Build.ps1
+

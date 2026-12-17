@@ -1,0 +1,30 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const os = require('node:os')
+const {createHash} = require('node:crypto')
+const render = require('./cask.cjs')
+
+test('local and release casks use the exact archive checksum', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'PF test #'))
+  const zip = path.join(dir, 'ProfileFlow-macOS.zip')
+  t.after(() => { fs.unlinkSync(zip); fs.rmdirSync(dir) })
+  const bytes = Buffer.from('504b0304abcd', 'hex')
+  fs.writeFileSync(zip, bytes)
+  const local = render(zip, '1.1')
+  const remote = render(zip, '1.1', 'example/ProfileFlow')
+  for (const cask of [local,remote]) {
+    assert.ok(cask.includes('sha256 "'+createHash('sha256').update(bytes).digest('hex')+'"'))
+    assert.match(cask,/app "ProfileFlow\.app"/)
+    assert.match(cask,/version "1.1"/)
+  }
+  assert.match(local,/file:\/\/.*PF%20test%20%23/)
+  assert.ok(remote.includes('https://github.com/example/ProfileFlow/releases/download/v#{version}/ProfileFlow-macOS.zip'))
+  assert.ok(!remote.includes('file://'))
+})
+test('rejects invalid versions, repository names and non-ZIP inputs', () => {
+  assert.throws(() => render(__filename, 'latest'), /version/)
+  assert.throws(() => render(__filename, '1.1', 'owner/repo#{}'), /repository/)
+  assert.throws(() => render(__filename, '1.1'), /ZIP/)
+})

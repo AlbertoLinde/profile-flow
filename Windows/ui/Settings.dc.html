@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="ProfileFlow.ico"><style>body{margin:0}button:focus-visible,a:focus-visible{outline:2px solid #5B5BD6!important;outline-offset:-2px} @media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+<meta charset="utf-8">
+<title>Settings</title><script src="bridge.js"></script>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<style>pf-table{display:table}pf-thead{display:table-header-group}pf-tbody{display:table-row-group}pf-tr{display:table-row}pf-th,pf-td{display:table-cell;vertical-align:middle}</style></head>
+<body>
+<x-dc>
+<helmet>
+
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: {{ t.side }}; color: {{ t.text }}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; box-sizing: border-box">
+  <header style="position: relative; padding: 10px 16px 8px; border-bottom: 1px solid {{ t.border }}; background: {{ t.win }}">
+    <div aria-hidden="true" style="position: absolute; left: 16px; top: 14px; display: flex; gap: 8px">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span>
+    </div>
+    <h1 style="margin: 0 0 8px; text-align: center; font-size: 13px; font-weight: 600; line-height: 20px">{{ tabTitle }}</h1>
+    <div role="tablist" aria-label="Settings sections" style="display: flex; justify-content: center; gap: 4px">
+      <sc-for list="{{ tabs }}" as="b" hint-placeholder-count="3">
+        <button type="button" role="tab" aria-selected="{{ b.on }}" onClick="{{ b.pick }}" style="width: 76px; height: 50px; border: 0; border-radius: 8px; background: {{ b.bg }}; color: {{ b.fg }}; font: inherit; font-size: 11.5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: default">
+          <sc-if value="{{ b.isGeneral }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.2"></circle><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path></svg></sc-if>
+          <sc-if value="{{ b.isShortcuts }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"></rect><path d="M4 6.5h.01M6.5 6.5h.01M9 6.5h.01M11.5 6.5h.01M5 9.5h6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg></sc-if>
+          <sc-if value="{{ b.isRules }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5v9M2.5 9 5 11.5 7.5 9M11 13.5v-9M8.5 7 11 4.5 13.5 7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+          {{ b.label }}
+        </button>
+      </sc-for>
+    </div>
+  </header>
+
+  <div style="max-width: 600px; margin: 0 auto; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 18px">
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+      <section aria-label="{{ g.title }}">
+        <h2 style="margin: 0 0 6px 4px; font-size: 12px; font-weight: 600; color: {{ g.t.text2 }}">{{ g.title }}</h2>
+        <div style="border: 1px solid {{ g.t.border }}; border-radius: 10px; background: {{ g.t.win }}">
+          <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 16px; min-height: 44px; padding: 9px 12px; box-sizing: border-box; border-top: {{ r.bt }}">
+              <sc-if value="{{ r.isStatus }}" hint-placeholder-val="{{ false }}">
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex-shrink: 0"><circle cx="10" cy="10" r="9" fill="{{ r.statusColor }}"></circle><path d="M10 5.5V10.5M10 14V14.2" style="opacity: {{ r.warn }}" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path><path d="M6 10.2 8.6 12.7 14 7.3" style="opacity: {{ r.ok }}" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </sc-if>
+              <div style="flex: 1; min-width: 0">
+                <div style="font-size: 13px; color: {{ r.labelColor }}">{{ r.label }}</div>
+                <sc-if value="{{ r.hasDesc }}" hint-placeholder-val="{{ false }}"><div style="font-size: 11.5px; color: {{ r.t.text3 }}; margin-top: 2px">{{ r.desc }}</div></sc-if>
+              </div>
+
+              <sc-if value="{{ r.isToggle }}" hint-placeholder-val="{{ true }}">
+                <button type="button" onClick="{{ r.toggle }}" aria-pressed="{{ r.on }}" aria-label="{{ r.label }}" style="width: 32px; height: 20px; border-radius: 10px; border: 0; padding: 2px; background: {{ r.swBg }}; display: flex; justify-content: {{ r.swJustify }}; cursor: default; box-sizing: border-box; flex-shrink: 0"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.25)"></span></button>
+              </sc-if>
+
+              <sc-if value="{{ r.isSelect }}" hint-placeholder-val="{{ false }}">
+                <div style="position: relative; flex-shrink: 0">
+                  <button type="button" onClick="{{ r.toggleMenu }}" aria-expanded="{{ r.menuOpen }}" aria-label="{{ r.label }}: {{ r.value }}" style="height: 26px; padding: 0 7px 0 10px; border-radius: 6px; border: 1px solid {{ r.t.borderStrong }}; background: {{ r.t.win }}; color: {{ r.t.text }}; font: inherit; font-size: 12.5px; display: flex; align-items: center; gap: 8px; cursor: default; opacity: {{ r.selOpacity }}">
+                    {{ r.value }}
+                    <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true" style="color: {{ r.t.text3 }}"><path d="M2.5 4.5 5 2l2.5 2.5M2.5 7.5 5 10l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </button>
+                  <sc-if value="{{ r.menuOpen }}" hint-placeholder-val="{{ false }}">
+                    <div role="listbox" aria-label="{{ r.label }}" style="position: absolute; right: 0; top: 30px; z-index: 20; min-width: 230px; padding: 4px; background: {{ r.t.win }}; border-radius: 8px; box-shadow: {{ r.t.shadow }}">
+                      <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="3">
+                        <button type="button" role="option" aria-selected="{{ o.on }}" onClick="{{ o.pick }}" onMouseEnter="{{ o.enter }}" style="width: 100%; height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 6px; border: 0; border-radius: 5px; background: {{ o.bg }}; color: {{ o.fg }}; font: inherit; font-size: 13px; text-align: left; cursor: default; white-space: nowrap; box-sizing: border-box">
+                          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="opacity: {{ o.checkOp }}"><path d="M2.5 6.2 5 8.5 9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                          {{ o.label }}
+                        </button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ r.isSeg }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; padding: 2px; background: {{ r.t.field }}; border-radius: 7px; gap: 2px; flex-shrink: 0">
+                  <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="3">
+                    <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="width: 68px; height: 24px; border: 0; border-radius: 5px; font: inherit; font-size: 12px; font-weight: {{ o.weight }}; background: {{ o.segBg }}; color: {{ o.segFg }}; box-shadow: {{ o.shadow }}; cursor: default">{{ o.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ r.isKeys }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; gap: 4px; flex-shrink: 0">
+                  <sc-for list="{{ r.keys }}" as="k" hint-placeholder-count="2">
+                    <span style="font-size: 11.5px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 5px; background: {{ k.t.kbd }}; border: 1px solid {{ k.t.border }}; color: {{ k.t.text2 }}; display: flex; align-items: center; justify-content: center; box-sizing: border-box">{{ k.k }}</span>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ r.isRecord }}" hint-placeholder-val="{{ false }}">
+                <button type="button" onClick="{{ r.record }}" aria-label="Change shortcut for {{ r.label }}" style="min-width: 120px; height: 26px; padding: 0 6px; border-radius: 6px; border: 1px solid {{ r.recBorder }}; background: {{ r.recBg }}; color: {{ r.recFg }}; font: inherit; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: default; flex-shrink: 0">
+                  <sc-if value="{{ r.recording }}" hint-placeholder-val="{{ false }}">Type shortcut…</sc-if>
+                  <sc-if value="{{ r.notRecording }}" hint-placeholder-val="{{ true }}">
+                    <sc-for list="{{ r.keys }}" as="k" hint-placeholder-count="2">
+                      <span style="font-size: 11.5px; min-width: 20px; height: 18px; padding: 0 5px; border-radius: 4px; background: {{ k.t.kbd }}; border: 1px solid {{ k.t.border }}; color: {{ k.t.text2 }}; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">{{ k.k }}</span>
+                    </sc-for>
+                  </sc-if>
+                </button>
+              </sc-if>
+
+              <sc-if value="{{ r.isButton }}" hint-placeholder-val="{{ false }}">
+                <button type="button" onClick="{{ r.act }}" style="height: 26px; padding: 0 12px; border-radius: 6px; border: 1px solid {{ r.t.borderStrong }}; background: {{ r.btnBg }}; color: {{ r.btnFg }}; font: inherit; font-size: 12.5px; cursor: default; flex-shrink: 0; white-space: nowrap">{{ r.button }}</button>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":760,"height":700}}'>
+const THEMES = {
+  light: { win:'#FFFFFF', side:'#F6F6F7', sel:'#ECECFB', navSel:'#E7E7EB', border:'#E6E6E9', borderStrong:'#D4D4D9', text:'#18181B', text2:'#52525B', text3:'#6B6B75', accent:'#5B5BD6', accentText:'#4747C2', field:'#EFEFF2', kbd:'#F4F4F5', segOn:'#FFFFFF', segShadow:'0 0 0 0.5px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.08)', shadow:'0 0 0 0.5px rgba(0,0,0,.12), 0 12px 32px rgba(0,0,0,.16)', swOff:'#D9D9DE', green:'#16A34A', danger:'#DC2626' },
+  dark: { win:'#1C1C1F', side:'#151517', sel:'#2B2B47', navSel:'#2A2A2F', border:'#2D2D32', borderStrong:'#3C3C43', text:'#EDEDEF', text2:'#B4B4BC', text3:'#8E8E98', accent:'#5E5EE0', accentText:'#A9A9F8', field:'#26262A', kbd:'#29292E', segOn:'#3A3A41', segShadow:'none', shadow:'0 0 0 0.5px rgba(255,255,255,.1), 0 12px 40px rgba(0,0,0,.55)', swOff:'#3F3F46', green:'#22C55E', danger:'#F87171' }
+};
+const SELECTS = {
+  unknown: ['Ask with Profile Picker', 'Open in fallback profile', 'Open in last used profile', 'Only ask with Alt + click'],
+  fallback: PF.profiles.map(p=>p.name+" · "+p.browser),
+  scope: ['Smart (recommended)', 'Domain', 'Subdomain', 'Path', 'Exact URL']
+};
+class Component extends DCLogic {
+  setState(patch,cb){ if(PF.commit(this,patch)!==false) super.setState(patch,cb) }
+  renderVals(){ return PF.render(this,this.original()) }
+  s() {return Object.assign(PF.settings(),this.state||{});}
+  original() {
+    const s = this.s();
+    const dark = s.appearance === 'dark' || (s.appearance === 'system' && (PF.dark()));
+    const t = dark ? THEMES.dark : THEMES.light;
+    const base = (r, i) => ({ t, btnBg:t.win, statusColor:t.green, warn:0,ok:1, bt: i === 0 ? '0' : '1px solid ' + t.border, labelColor: t.text, hasDesc: !!r.desc,
+      isStatus: false, isToggle: false, isSelect: false, isSeg: false, isKeys: false, isRecord: false, isButton: false, ...r });
+    const toggle = (id, label, desc) => { const on = s.tog[id]; return { label, desc, isToggle: true, on, swBg: on ? t.accent : t.swOff, swJustify: on ? 'flex-end' : 'flex-start',
+      toggle: () => { const st = this.s(); this.setState({ tog: { ...st.tog, [id]: !st.tog[id] } }); } }; };
+    const select = (id, label, desc, dim) => { const opts = SELECTS[id]; const open = s.open === id; return { label, desc, isSelect: true, value: opts[s.sel[id]], menuOpen: open, selOpacity: dim ? 0.5 : 1,
+      toggleMenu: () => this.setState({ open: this.s().open === id ? null : id, hov: null }),
+      options: opts.map((l, j) => { const h = s.hov === j; return { label: l, on: s.sel[id] === j, checkOp: s.sel[id] === j ? 1 : 0, bg: h ? t.accent : 'transparent', fg: h ? '#FFFFFF' : t.text,
+        enter: () => this.setState({ hov: j }), pick: () => { const st = this.s(); this.setState({ sel: { ...st.sel, [id]: j }, open: null }); } }; }) }; };
+    const kk = (arr) => arr.map(k => ({ k, t }));
+    const record = (id, label, keys) => { const r = s.rec === id; return { label, isRecord: true, recording: r, notRecording: !r, keys: kk(PF.d.keys[id].split("+")),
+      recBorder: r ? t.accent : t.borderStrong, recBg: r ? t.sel : t.win, recFg: r ? t.accentText : t.text, record: () => this.setState({ rec: this.s().rec === id ? null : id }) }; };
+    const keys = (label, arr) => ({ label, isKeys: true, keys: kk(arr) });
+    let groups;
+    if (s.tab === 'general') {
+      groups = [
+        { title: 'Default browser', rows: [ { isStatus: true, label: 'ProfileFlow is your default browser', desc: 'Links from Mail, Slack and every other app come here first.', isButton: true, button: 'System Settings…', btnFg: t.text, act: () => {} } ] },
+        { title: 'Routing', rows: [
+          select('unknown', 'When no rule matches', s.sel.unknown===3?'Normal clicks use rules or the fallback profile.':''),
+          select('fallback', 'Fallback profile', 'Used for direct opening when no rule matches', false),
+          select('scope', 'Suggested match for new rules', 'Smart picks subdomains for workspaces, domains elsewhere'),
+          ...(s.sel.unknown===3 ? [] : [toggle('alt', 'Hold Alt while clicking to always ask', '')])
+        ] },
+        { title: 'System', rows: [ toggle('login', 'Launch at login', ''), toggle('menubar', 'Show in system tray', 'Quick access to pause, profiles and rules') ] },
+        { title: 'Appearance', rows: [ { label: 'Theme', isSeg: true, options: [['system','System'],['light','Light'],['dark','Dark']].map(([id, l]) => { const on = s.appearance === id;
+          return { label: l, on, segBg: on ? t.segOn : 'transparent', segFg: on ? t.text : t.text2, weight: on ? 600 : 500, shadow: on ? t.segShadow : 'none', pick: () => this.setState({ appearance: id }) }; }) } ] }
+      ];
+    } else if (s.tab === 'shortcuts') {
+      groups = [
+        { title: 'Global', rows: [ record('clip', 'Show picker for copied link', ['⌥', 'Ctrl+', 'L']), record('pause', 'Pause or resume routing', ['⌃', '⌥', 'P']), record('rules', 'Open Rules', ['⌥', 'Ctrl+', 'R']) ] },
+        { title: 'In the Profile Picker', rows: [ keys('Open in profile', ['1', '–', '9']), keys('Move selection', ['↑', '↓']), keys('Open and remember', ['↵']), keys('Open once, don’t remember', ['Ctrl', '↵']), keys('Next match scope', ['⇥']), keys('Cancel', ['esc']) ] }
+      ];
+    } else {
+      groups = [
+        { title: 'Import & export', rows: [
+          { label: 'Import rules', desc: 'From a ProfileFlow .json file. Existing rules are kept.', isButton: true, button: 'Import…', btnFg: t.text, act: () => {} },
+          { label: 'Export rules', desc: s.exported ? 'Rules exported' : 'All ' + PF.d.rules.length + ' rules and your profile names, as .json', isButton: true, button: 'Export…', btnFg: t.text, act: () => this.setState({ exported: true }) }
+        ] },
+        { title: 'Reset', rows: [ { label: 'Delete all rules', desc: 'Profiles are kept. The picker will ask again for every site.', isButton: true, button: 'Delete All…', btnFg: t.danger, act: () => {} } ] }
+      ];
+    }
+    groups = groups.map(g => ({ ...g, t, rows: g.rows.map(base) }));
+    const TABS = [['general', 'General'], ['shortcuts', 'Shortcuts'], ['rules', 'Rules']];
+    return {
+      t, groups, tabTitle: TABS.find(x => x[0] === s.tab)[1],
+      tabs: TABS.map(([id, label]) => { const on = s.tab === id; return { label, on, isGeneral: id === 'general', isShortcuts: id === 'shortcuts', isRules: id === 'rules',
+        bg: on ? t.navSel : 'transparent', fg: on ? t.accentText : t.text2, pick: () => this.setState({ tab: id, open: null, rec: null }) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>
+

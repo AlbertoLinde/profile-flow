@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="ProfileFlow.ico"><style>body{margin:0}button:focus-visible,a:focus-visible{outline:2px solid #5B5BD6!important;outline-offset:-2px} @media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+<meta charset="utf-8">
+<title>Profile Picker</title><script src="bridge.js"></script>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<style>pf-table{display:table}pf-thead{display:table-header-group}pf-tbody{display:table-row-group}pf-tr{display:table-row}pf-th,pf-td{display:table-cell;vertical-align:middle}</style></head>
+<body>
+<x-dc>
+<helmet>
+
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background: {{ t.desk }}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; color: {{ t.text }}; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; -webkit-font-smoothing: antialiased">
+  <section aria-label="Profile Picker"  tabIndex="0" style="width: min(400px,100%); background: {{ t.win }}; border-radius: 12px; box-shadow: {{ t.shadow }}; overflow: hidden; outline: none">
+    <sc-if value="{{ isPick }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px 12px">
+        <div aria-hidden="true" style="width: 32px; height: 32px; border-radius: 8px; background: #3F1D45; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex-shrink: 0">{{ letter }}</div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ host }}<span style="font-weight: 400; color: {{ t.text3 }}">{{ path }}</span></div>
+          <div style="font-size: 11.5px; line-height: 16px; color: {{ t.text3 }}">{{ source }}</div>
+        </div>
+      </div>
+      <div style="padding: 0 6px 6px; max-height: 55vh; overflow-y: auto; display: flex; flex-direction: column; gap: 1px">
+        <sc-for list="{{ rows }}" as="p" hint-placeholder-count="5">
+          <button type="button" onMouseEnter="{{ p.pick }}" onClick="{{ p.pick }}" onDoubleClick="{{ p.open }}" aria-pressed="{{ p.selected }}" style="width: 100%; display: flex; align-items: center; gap: 12px; height: 46px; flex-shrink: 0; padding: 0 10px; border: 0; border-radius: 8px; background: {{ p.bg }}; cursor: default; text-align: left; font: inherit; color: inherit; outline: none; box-sizing: border-box">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: {{ p.color }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; position: relative">{{ p.initial }}<span aria-hidden="true" style="position: absolute; right: -4px; bottom: -3px; width: 15px; height: 15px; border-radius: 4px; background: {{ p.t.win }}; border: 1px solid {{ p.t.borderStrong }}; box-sizing: border-box; color: {{ p.t.text2 }}; font-size: 8.5px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ p.b }}</span></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+              <span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 13px; font-weight: 500; color: {{ p.t.text }}">{{ p.name }}</span><sc-if value="{{ p.suggested }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; font-weight: 500; color: {{ p.t.accentText }}">Suggested</span></sc-if></span>
+              <span style="font-size: 11.5px; color: {{ p.t.text3 }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ p.browser }}{{ p.accountLine }}</span>
+            </span>
+            <span style="font-size: 11px; min-width: 20px; height: 20px; border-radius: 5px; background: {{ p.t.kbd }}; border: 1px solid {{ p.t.border }}; color: {{ p.t.text2 }}; display: flex; align-items: center; justify-content: center; box-sizing: border-box">{{ p.key }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="border-top: 1px solid {{ t.border }}; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 10px">
+        <button type="button" onClick="{{ toggleRemember }}" aria-pressed="{{ remember }}" style="align-self: flex-start; display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; font: inherit; font-size: 13px; color: {{ t.text }}; cursor: default">
+          <span style="width: 16px; height: 16px; border-radius: 4px; box-sizing: border-box; border: 1px solid {{ cbBorder }}; background: {{ cbBg }}; display: flex; align-items: center; justify-content: center">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="opacity: {{ cbCheck }}"><path d="M2 5.2 4.1 7.2 8 2.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+          Remember my choice for
+        </button>
+        <div style="display: flex; padding: 2px; background: {{ t.field }}; border-radius: 7px; gap: 2px; opacity: {{ scopeOpacity }}">
+          <sc-for list="{{ scopes }}" as="s" hint-placeholder-count="4">
+            <button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="flex: 1; height: 24px; border: 0; border-radius: 5px; font: inherit; font-size: 12px; font-weight: {{ s.weight }}; background: {{ s.bg }}; color: {{ s.fg }}; box-shadow: {{ s.shadow }}; cursor: default">{{ s.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: baseline; opacity: {{ scopeOpacity }}">
+          <span style="font-family: 'SF Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; color: {{ t.accentText }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0">{{ scopePattern }}</span>
+          <span style="font-size: 11.5px; color: {{ t.text3 }}; white-space: nowrap; flex-shrink: 0">{{ scopeDesc }}</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px; border-top: 1px solid {{ t.border }}; background: {{ t.side }}">
+        <div style="display: flex; align-items: center; gap: 12px; font-size: 11.5px; color: {{ t.text3 }}">
+          <span style="display: flex; align-items: center; gap: 5px"><span style="font-size: 10.5px; height: 18px; padding: 0 5px; border-radius: 4px; background: {{ t.kbd }}; border: 1px solid {{ t.border }}; color: {{ t.text2 }}; display: inline-flex; align-items: center; box-sizing: border-box">{{ range }}</span>Pick</span>
+          <span style="display: flex; align-items: center; gap: 5px"><span style="font-size: 10.5px; height: 18px; padding: 0 5px; border-radius: 4px; background: {{ t.kbd }}; border: 1px solid {{ t.border }}; color: {{ t.text2 }}; display: inline-flex; align-items: center; box-sizing: border-box">Ctrl+↵</span>Open once</span>
+          <span style="display: flex; align-items: center; gap: 5px"><span style="font-size: 10.5px; height: 18px; padding: 0 5px; border-radius: 4px; background: {{ t.kbd }}; border: 1px solid {{ t.border }}; color: {{ t.text2 }}; display: inline-flex; align-items: center; box-sizing: border-box">esc</span>Cancel</span>
+        </div>
+        <button type="button" onClick="{{ openNow }}" style="height: 28px; padding: 0 10px 0 12px; border: 0; border-radius: 7px; background: {{ t.accent }}; color: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 500; display: flex; align-items: center; gap: 8px; cursor: default">Open<span aria-hidden="true" style="font-size: 11px; opacity: 0.8">↵</span></button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="width: 32px; height: 32px; border-radius: 50%; background: {{ doneColor }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0">{{ doneInitial }}</span>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-size: 13px; font-weight: 600">Opened in {{ doneName }}</div>
+            <div style="font-size: 11.5px; color: {{ t.text3 }}">{{ doneBrowser }} · {{ host }}</div>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Done"><circle cx="10" cy="10" r="9" fill="{{ t.green }}"></circle><path d="M6 10.2 8.6 12.7 14 7.3" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </div>
+        <sc-if value="{{ savedRule }}" hint-placeholder-val="{{ true }}">
+          <div style="border: 1px solid {{ t.border }}; border-radius: 9px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; background: {{ t.side }}">
+            <div style="flex: 1; min-width: 0">
+              <div style="font-size: 11.5px; color: {{ t.text3 }}">Rule saved · {{ scopeLabel }}</div>
+              <div style="font-family: 'SF Mono', ui-monospace, Menlo, monospace; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ scopePattern }}</div>
+            </div>
+            <button type="button" onClick="{{ reset }}" style="border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 500; color: {{ t.accentText }}; padding: 4px 6px; cursor: default">Undo</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notSaved }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size: 12px; color: {{ t.text3 }}">Opened once. Nothing was remembered.</div>
+        </sc-if>
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 11.5px; color: {{ t.text3 }}">{{ afterOpen }}</span>
+          <button type="button" onClick="{{ finish }}" style="height: 26px; padding: 0 10px; border-radius: 6px; border: 1px solid {{ t.borderStrong }}; background: {{ t.win }}; color: {{ t.text }}; font: inherit; font-size: 12px; cursor: default">Close</button>
+        </div>
+      </div>
+    </sc-if>
+
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":760,"height":600}}'>
+const THEMES = {
+  light: { desk:'#E4E4E8', win:'#FFFFFF', side:'#F6F6F7', sel:'#ECECFB', navSel:'#E7E7EB', hover:'#F1F1F3', border:'#E6E6E9', borderStrong:'#D4D4D9', text:'#18181B', text2:'#52525B', text3:'#6B6B75', accent:'#5B5BD6', accentText:'#4747C2', field:'#EFEFF2', kbd:'#F4F4F5', segOn:'#FFFFFF', segShadow:'0 0 0 0.5px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.08)', shadow:'0 0 0 0.5px rgba(0,0,0,.12), 0 18px 48px rgba(0,0,0,.16)', swOff:'#D9D9DE', green:'#16A34A', amber:'#D97706', danger:'#DC2626', scrim:'rgba(24,24,27,.18)', mbar:'rgba(255,255,255,.72)', tile:'#1C1C1F' },
+  dark: { desk:'#0F0F11', win:'#1C1C1F', side:'#17171A', sel:'#2B2B47', navSel:'#2A2A2F', hover:'#26262A', border:'#2D2D32', borderStrong:'#3C3C43', text:'#EDEDEF', text2:'#B4B4BC', text3:'#8E8E98', accent:'#5E5EE0', accentText:'#A9A9F8', field:'#26262A', kbd:'#29292E', segOn:'#3A3A41', segShadow:'none', shadow:'0 0 0 0.5px rgba(255,255,255,.1), 0 18px 56px rgba(0,0,0,.55)', swOff:'#3F3F46', green:'#22C55E', amber:'#F59E0B', danger:'#F87171', scrim:'rgba(0,0,0,.45)', mbar:'rgba(28,28,31,.8)', tile:'#2C2C31' }
+};
+const PROFILES = PF.profiles;
+const SCOPES = PF.scopes();
+class Component extends DCLogic {
+  setState(patch,cb){ if(PF.commit(this,patch)!==false) super.setState(patch,cb) }
+  renderVals(){ return PF.render(this,this.original()) }
+  s() { return Object.assign({ sel: PF.link.sel, remember: true, scope: PF.link.scope, phase: 'pick', once: false }, this.state || {}); }
+  open(i, remember) { PF.pick(this,i,remember); }
+  original() {
+    const t = (PF.dark()) ? THEMES.dark : THEMES.light;
+    const s = this.s();
+    const rows = PROFILES.map((p, i) => ({
+      ...p, accountLine:p.account?' · '+p.account:'', t, key: String(i + 1), b: p.browser[0], selected: s.sel === i,
+      bg: s.sel === i ? t.sel : 'transparent', suggested: p.id === PF.link.suggest,
+      pick: () => this.setState({ sel: i }),
+      open: () => this.open(i, this.s().remember)
+    }));
+    const scope = SCOPES.find(x => x.id === s.scope);
+    const scopes = SCOPES.map(x => {
+      const on = x.id === s.scope;
+      return { ...x, on, bg: on ? t.segOn : 'transparent', fg: on ? t.text : t.text2, weight: on ? 600 : 500, shadow: on ? t.segShadow : 'none',
+        pick: () => this.setState({ scope: x.id, remember: true }) };
+    });
+    const prof = PROFILES[s.sel];
+    return {
+      t, rows, scopes, remember: s.remember,
+      isPick: s.phase === 'pick', isDone: s.phase === 'done', isCancelled: s.phase === 'cancelled',
+      cbBg: s.remember ? t.accent : t.win, cbBorder: s.remember ? t.accent : t.borderStrong, cbCheck: s.remember ? 1 : 0,
+      scopeOpacity: s.remember ? 1 : 0.4,
+      scopePattern: scope.pattern, scopeDesc: scope.desc, scopeLabel: scope.label,
+      doneName: prof.name, doneInitial: prof.initial, doneColor: prof.color, doneBrowser: prof.browser,
+      savedRule: !s.once, notSaved: s.once,
+      toggleRemember: () => this.setState({ remember: !this.s().remember }),
+      openNow: () => this.open(this.s().sel, this.s().remember),
+      reset: () => PF.undo(this),
+    };
+  }
+}
+</script>
+</body>
+</html>

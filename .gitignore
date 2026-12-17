@@ -1,0 +1,17 @@
+.DS_Store
+.build/
+.derived/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+*.zip
+ProfileFlow-macOS.zip.sha256
+dist/
+*.pdb
+*.dll
+*.exe
+
+/design/
+/SPEC.md
+/dist-swift/
+/node_modules/

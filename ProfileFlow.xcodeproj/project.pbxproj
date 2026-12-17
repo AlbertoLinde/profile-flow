@@ -1,0 +1,53 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  AAAAAAAAAAAAAAAAAAAAAA64 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mac/Browsers.swift"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA65 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA64; };
+  AAAAAAAAAAAAAAAAAAAAAA66 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mac/FaviconTile.swift"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA67 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA66; };
+  AAAAAAAAAAAAAAAAAAAAAA68 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mac/HotKeys.swift"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA69 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA68; };
+  AAAAAAAAAAAAAAAAAAAAAA6A = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mac/MainWindow.swift"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA6B = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA6A; };
+  AAAAAAAAAAAAAAAAAAAAAA6C = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mac/MenuBarView.swift"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA6D = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA6C; };
+  AAAAAAAAAAAAAAAAAAAAAA6E = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mac/OnboardingView.swift"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA6F = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA6E; };
+  AAAAAAAAAAAAAAAAAAAAAA70 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mac/Picker.swift"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA71 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA70; };
+  AAAAAAAAAAAAAAAAAAAAAA72 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mac/ProfileFlowApp.swift"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA73 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA72; };
+  AAAAAAAAAAAAAAAAAAAAAA74 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mac/SettingsView.swift"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA75 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA74; };
+  AAAAAAAAAAAAAAAAAAAAAA76 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mac/Theme.swift"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA77 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA76; };
+  AAAAAAAAAAAAAAAAAAAAAA78 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Engine/Router.swift"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA79 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA78; };
+  AAAAAAAAAAAAAAAAAAAAAA7A = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Engine/RuleStore.swift"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA7B = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA7A; };
+  AAAAAAAAAAAAAAAAAAAAAA7C = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAA65, AAAAAAAAAAAAAAAAAAAAAA67, AAAAAAAAAAAAAAAAAAAAAA69, AAAAAAAAAAAAAAAAAAAAAA6B, AAAAAAAAAAAAAAAAAAAAAA6D, AAAAAAAAAAAAAAAAAAAAAA6F, AAAAAAAAAAAAAAAAAAAAAA71, AAAAAAAAAAAAAAAAAAAAAA73, AAAAAAAAAAAAAAAAAAAAAA75, AAAAAAAAAAAAAAAAAAAAAA77, AAAAAAAAAAAAAAAAAAAAAA79, AAAAAAAAAAAAAAAAAAAAAA7B, ); runOnlyForDeploymentPostprocessing = 0; };
+  AAAAAAAAAAAAAAAAAAAAAA7D = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Mac/Assets.xcassets"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA7E = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA7D; };
+  AAAAAAAAAAAAAAAAAAAAAA7F = { isa = PBXFileReference; lastKnownFileType = file; path = "Engine/public_suffix_list.dat"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA80 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA7F; };
+  AAAAAAAAAAAAAAAAAAAAAA81 = { isa = PBXFileReference; lastKnownFileType = text; path = "Engine/public_suffix.md"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA82 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA81; };
+  AAAAAAAAAAAAAAAAAAAAAA83 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAA7E, AAAAAAAAAAAAAAAAAAAAAA80, AAAAAAAAAAAAAAAAAAAAAA82, ); runOnlyForDeploymentPostprocessing = 0; };
+  AAAAAAAAAAAAAAAAAAAAAA84 = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Mac/Info.plist"; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA85 = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProfileFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  AAAAAAAAAAAAAAAAAAAAAA86 = { isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAA85, ); name = Products; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA87 = { isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAA64, AAAAAAAAAAAAAAAAAAAAAA66, AAAAAAAAAAAAAAAAAAAAAA68, AAAAAAAAAAAAAAAAAAAAAA6A, AAAAAAAAAAAAAAAAAAAAAA6C, AAAAAAAAAAAAAAAAAAAAAA6E, AAAAAAAAAAAAAAAAAAAAAA70, AAAAAAAAAAAAAAAAAAAAAA72, AAAAAAAAAAAAAAAAAAAAAA74, AAAAAAAAAAAAAAAAAAAAAA76, AAAAAAAAAAAAAAAAAAAAAA78, AAAAAAAAAAAAAAAAAAAAAA7A, AAAAAAAAAAAAAAAAAAAAAA7D, AAAAAAAAAAAAAAAAAAAAAA7F, AAAAAAAAAAAAAAAAAAAAAA81, AAAAAAAAAAAAAAAAAAAAAA84, AAAAAAAAAAAAAAAAAAAAAA86, ); sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAA88 = { isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CODE_SIGN_IDENTITY = "-"; ENABLE_HARDENED_RUNTIME = YES; ENABLE_APP_SANDBOX = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Mac/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.albertolinde.ProfileFlow; PRODUCT_NAME = ProfileFlow; CURRENT_PROJECT_VERSION = 2; MARKETING_VERSION = 1.1; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks"; }; name = Debug; };
+  AAAAAAAAAAAAAAAAAAAAAA89 = { isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CODE_SIGN_IDENTITY = "-"; ENABLE_HARDENED_RUNTIME = YES; ENABLE_APP_SANDBOX = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Mac/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.albertolinde.ProfileFlow; PRODUCT_NAME = ProfileFlow; CURRENT_PROJECT_VERSION = 2; MARKETING_VERSION = 1.1; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks"; }; name = Release; };
+  AAAAAAAAAAAAAAAAAAAAAA8A = { isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA88, AAAAAAAAAAAAAAAAAAAAAA89, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  AAAAAAAAAAAAAAAAAAAAAA8B = { isa = PBXNativeTarget; buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA8A; buildPhases = (AAAAAAAAAAAAAAAAAAAAAA7C, AAAAAAAAAAAAAAAAAAAAAA83, ); buildRules = (); dependencies = (); name = ProfileFlow; productName = ProfileFlow; productReference = AAAAAAAAAAAAAAAAAAAAAA85; productType = "com.apple.product-type.application"; };
+  AAAAAAAAAAAAAAAAAAAAAA8C = { isa = XCBuildConfiguration; buildSettings = { MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+  AAAAAAAAAAAAAAAAAAAAAA8D = { isa = XCBuildConfiguration; buildSettings = { MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; ARCHS = "$(ARCHS_STANDARD)"; ONLY_ACTIVE_ARCH = NO; SWIFT_OPTIMIZATION_LEVEL = "-O"; SWIFT_COMPILATION_MODE = wholemodule; }; name = Release; };
+  AAAAAAAAAAAAAAAAAAAAAA8E = { isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA8C, AAAAAAAAAAAAAAAAAAAAAA8D, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  AAAAAAAAAAAAAAAAAAAAAA8F = { isa = PBXProject; attributes = {LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600;}; buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA8E; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = AAAAAAAAAAAAAAAAAAAAAA87; productRefGroup = AAAAAAAAAAAAAAAAAAAAAA86; projectDirPath = ""; projectRoot = ""; targets = (AAAAAAAAAAAAAAAAAAAAAA8B, ); };
+ };
+ rootObject = AAAAAAAAAAAAAAAAAAAAAA8F;
+}

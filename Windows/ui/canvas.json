@@ -1,0 +1,122 @@
+{
+  "artboards": [
+    {
+      "file": "Picker.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 760,
+      "h": 600,
+      "title": "Profile Picker",
+      "is_interactive": true
+    },
+    {
+      "file": "PickerDark.dc.html",
+      "x": 840,
+      "y": 0,
+      "w": 760,
+      "h": 600,
+      "title": "Profile Picker · Dark",
+      "is_interactive": true
+    },
+    {
+      "file": "MenuBar.dc.html",
+      "x": 1680,
+      "y": 0,
+      "w": 600,
+      "h": 620,
+      "title": "Menu bar",
+      "is_interactive": true
+    },
+    {
+      "file": "MenuBarDark.dc.html",
+      "x": 2360,
+      "y": 0,
+      "w": 600,
+      "h": 620,
+      "title": "Menu bar · Dark · Paused",
+      "is_interactive": true
+    },
+    {
+      "file": "Rules.dc.html",
+      "x": 0,
+      "y": 980,
+      "w": 1120,
+      "h": 810,
+      "title": "Rules",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Profiles.dc.html",
+      "x": 1200,
+      "y": 980,
+      "w": 1120,
+      "h": 720,
+      "title": "Profiles",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "RulesDark.dc.html",
+      "x": 2400,
+      "y": 980,
+      "w": 1120,
+      "h": 810,
+      "title": "Rules · Dark",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Settings.dc.html",
+      "x": 0,
+      "y": 2080,
+      "w": 760,
+      "h": 700,
+      "title": "Settings",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Onboarding.dc.html",
+      "x": 840,
+      "y": 2080,
+      "w": 760,
+      "h": 600,
+      "title": "Onboarding",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t1",
+      "x": 0,
+      "y": -260,
+      "w": 240,
+      "maxW": 2960,
+      "text": "Everyday surfaces — Profile Picker & menu bar",
+      "kind": "title1"
+    },
+    {
+      "id": "t2",
+      "x": 0,
+      "y": 720,
+      "w": 240,
+      "maxW": 3520,
+      "text": "Main window — Rules & Profiles",
+      "kind": "title1"
+    },
+    {
+      "id": "t3",
+      "x": 0,
+      "y": 1820,
+      "w": 240,
+      "maxW": 1600,
+      "text": "Settings & onboarding",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

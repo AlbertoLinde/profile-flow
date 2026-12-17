@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="ProfileFlow.ico"><style>body{margin:0}button:focus-visible,a:focus-visible{outline:2px solid #5B5BD6!important;outline-offset:-2px} @media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+<meta charset="utf-8">
+<title>Profiles</title><script src="bridge.js"></script>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<style>pf-table{display:table}pf-thead{display:table-header-group}pf-tbody{display:table-row-group}pf-tr{display:table-row}pf-th,pf-td{display:table-cell;vertical-align:middle}</style></head>
+<body>
+<x-dc>
+<helmet>
+
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; display: flex; flex-wrap: wrap; background: {{ t.win }}; color: {{ t.text }}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; box-sizing: border-box">
+  <nav aria-label="Sections" style="flex: 1 1 200px; max-width: 220px; background: {{ t.side }}; border-right: 1px solid {{ t.border }}; display: flex; flex-direction: column; padding: 16px 10px 12px; box-sizing: border-box">
+    <div aria-hidden="true" style="display: flex; gap: 8px; padding: 0 6px; margin-bottom: 26px">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span>
+    </div>
+    <a href="Rules.dc.html" style="height: 30px; display: flex; align-items: center; gap: 9px; padding: 0 8px; border-radius: 6px; color: {{ t.text }}; text-decoration: none; font-size: 13px">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="color: {{ t.text2 }}"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+      <span style="flex: 1">Rules</span><span style="font-size: 12px; color: {{ t.text3 }}">{{ ruleCount }}</span>
+    </a>
+    <a href="Profiles.dc.html" aria-current="page" style="height: 30px; display: flex; align-items: center; gap: 9px; padding: 0 8px; border-radius: 6px; background: {{ t.navSel }}; color: {{ t.text }}; text-decoration: none; font-size: 13px; font-weight: 500">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="color: {{ t.accentText }}"><circle cx="8" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M3 13.5c.8-2.4 2.7-3.5 5-3.5s4.2 1.1 5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
+      <span style="flex: 1">Profiles</span><span style="font-size: 12px; color: {{ t.text3 }}">{{ visibleCount }}</span>
+    </a>
+    <div style="flex: 1"></div>
+    <div style="display: flex; align-items: center; gap: 8px; padding: 8px; font-size: 12.5px">
+      <span style="width: 7px; height: 7px; border-radius: 50%; background: {{ routeDot }}"></span>
+      <span style="flex: 1; color: {{ t.text2 }}">{{ routeText }}</span>
+      <button type="button" onClick="{{ toggleRouting }}" aria-pressed="{{ routing }}" aria-label="Automatic routing" style="width: 28px; height: 17px; border-radius: 9px; border: 0; padding: 2px; background: {{ routeSw }}; display: flex; justify-content: {{ routeJustify }}; cursor: default; box-sizing: border-box"><span style="width: 13px; height: 13px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.25)"></span></button>
+    </div>
+    <a href="Settings.dc.html" style="height: 30px; display: flex; align-items: center; gap: 9px; padding: 0 8px; border-radius: 6px; color: {{ t.text2 }}; text-decoration: none; font-size: 13px">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
+      Settings
+    </a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <div style="height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid {{ t.border }}">
+      <h1 style="margin: 0; font-size: 15px; font-weight: 600">Profiles</h1>
+      <div style="flex: 1"></div>
+      <span style="font-size: 12px; color: {{ t.text3 }}">{{ scanText }}</span>
+      <button type="button" onClick="{{ rescan }}" style="height: 28px; padding: 0 11px 0 9px; border-radius: 7px; border: 1px solid {{ t.borderStrong }}; background: {{ t.win }}; color: {{ t.text }}; font: inherit; font-size: 12.5px; display: flex; align-items: center; gap: 6px; cursor: default">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        Rescan
+      </button>
+    </div>
+    <p style="margin: 0; padding: 14px 20px 4px; font-size: 12.5px; color: {{ t.text3 }}; max-width: 720px">Detected automatically from your browsers. Rename a profile to make it easier to spot, or hide the ones you never open links in.</p>
+
+    <div style="padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 22px; max-width: 760px">
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+        <section aria-label="{{ g.title }}">
+          <div style="display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px 2px">
+            <h2 style="margin: 0; font-size: 12.5px; font-weight: 600; color: {{ g.t.text2 }}">{{ g.title }}</h2>
+            <span style="font-size: 12px; color: {{ g.t.text3 }}">{{ g.hint }}</span>
+          </div>
+          <div style="border: 1px solid {{ g.t.border }}; border-radius: 10px; overflow: hidden">
+            <sc-if value="{{ g.empty }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 14px; font-size: 12.5px; color: {{ g.t.text3 }}">No hidden profiles.</div>
+            </sc-if>
+            <sc-for list="{{ g.rows }}" as="p" hint-placeholder-count="3">
+              <div draggable="{{ p.visible }}" data-profile="{{ p.id }}" style="display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 14px; border-top: {{ p.bt }}">
+                <span style="width: 32px; height: 32px; border-radius: 50%; background: {{ p.color }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; position: relative; opacity: {{ p.op }}">{{ p.initial }}<span aria-hidden="true" style="position: absolute; right: -4px; bottom: -3px; width: 16px; height: 16px; border-radius: 4px; background: {{ p.t.win }}; border: 1px solid {{ p.t.borderStrong }}; box-sizing: border-box; color: {{ p.t.text2 }}; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ p.b }}</span></span>
+                <div style="flex: 1; min-width: 0; opacity: {{ p.op }}">
+                  <input type="text" aria-label="Display name for {{ p.browser }} {{ p.orig }}" value="{{ p.name }}" onChange="{{ p.rename }}" onFocus="{{ p.focus }}" onBlur="{{ p.blur }}" style="display: block; width: 260px; max-width: 100%; height: 24px; margin-left: -7px; padding: 0 6px; border-radius: 5px; border: 1px solid {{ p.inBorder }}; background: {{ p.inBg }}; color: {{ p.t.text }}; font: inherit; font-size: 13px; font-weight: 500; outline: none; box-sizing: border-box">
+                  <div style="font-size: 11.5px; color: {{ p.t.text3 }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ p.browser }} · {{ p.orig }}{{ p.accountLine }}</div>
+                </div>
+                <span title="Picker shortcut" style="font-size: 11px; min-width: 22px; height: 20px; padding: 0 5px; border-radius: 5px; background: {{ p.t.kbd }}; border: 1px solid {{ p.t.border }}; color: {{ p.t.text2 }}; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: {{ p.op }}">{{ p.key }}</span>
+                <div style="display: flex; align-items: center; gap: 8px; width: 132px; justify-content: flex-end">
+                  <span style="font-size: 12px; color: {{ p.t.text3 }}">Show in picker</span>
+                  <button type="button" onClick="{{ p.toggle }}" aria-pressed="{{ p.visible }}" aria-label="Show {{ p.name }} in picker" style="width: 32px; height: 20px; border-radius: 10px; border: 0; padding: 2px; background: {{ p.swBg }}; display: flex; justify-content: {{ p.swJustify }}; cursor: default; box-sizing: border-box; flex-shrink: 0"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.25)"></span></button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-for>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1120,"height":720}}'>
+const THEMES = {
+  light: { win:'#FFFFFF', side:'#F6F6F7', sel:'#ECECFB', navSel:'#E7E7EB', border:'#E6E6E9', borderStrong:'#D4D4D9', text:'#18181B', text2:'#52525B', text3:'#6B6B75', accent:'#5B5BD6', accentText:'#4747C2', field:'#EFEFF2', kbd:'#F4F4F5', swOff:'#D9D9DE', green:'#16A34A' },
+  dark: { win:'#1C1C1F', side:'#17171A', sel:'#2B2B47', navSel:'#2A2A2F', border:'#2D2D32', borderStrong:'#3C3C43', text:'#EDEDEF', text2:'#B4B4BC', text3:'#8E8E98', accent:'#5E5EE0', accentText:'#A9A9F8', field:'#26262A', kbd:'#29292E', swOff:'#3F3F46', green:'#22C55E' }
+};
+const PROFILES = PF.profiles;
+class Component extends DCLogic {
+  setState(patch,cb){ if(PF.commit(this,patch)!==false) super.setState(patch,cb) }
+  renderVals(){ return PF.render(this,this.original()) }
+  s() { return Object.assign({ profiles: PROFILES, focus: null, scan: 'idle' }, this.state || {}); }
+  patch(id, p) { this.setState({ profiles: this.s().profiles.map(x => x.id === id ? { ...x, ...p } : x) }); }
+  original() {
+    const t = (PF.dark()) ? THEMES.dark : THEMES.light;
+    const s = this.s();
+    const mk = (list, vis) => list.map((p, i) => {
+      const f = s.focus === p.id;
+      return { ...p, accountLine:p.account?' · '+p.account:'', t, b: p.browser[0], key: vis ? String(i + 1) : '—', op: vis ? 1 : 0.62,
+        bt: i === 0 ? '0' : '1px solid ' + t.border,
+        inBorder: f ? t.accent : 'transparent', inBg: f ? t.win : 'transparent',
+        swBg: p.visible ? t.accent : t.swOff, swJustify: p.visible ? 'flex-end' : 'flex-start',
+        rename: (e) => this.patch(p.id, { name: e.target.value }),
+        focus: () => this.setState({ focus: p.id }), blur: () => this.setState({ focus: null }),
+        toggle: () => this.patch(p.id, { visible: !p.visible }) };
+    });
+    const vis = s.profiles.filter(p => p.visible), hid = s.profiles.filter(p => !p.visible);
+    const browsers = new Set(s.profiles.map(p => p.browser)).size;
+    return {
+      t, visibleCount: String(vis.length),
+      groups: [
+        { t, title: 'In the picker', hint: 'Order sets the 1–9 shortcuts', rows: mk(vis, true), empty: false },
+        { t, title: 'Hidden', hint: 'Never shown, but rules can still use them', rows: mk(hid, false), empty: hid.length === 0 }
+      ],
+      scanText: s.scan === 'scanning' ? 'Scanning browsers…' : (s.scan === 'done' ? 'Up to date · ' + s.profiles.length + ' profiles in ' + browsers + ' browsers' : s.profiles.length + ' profiles in ' + browsers + ' browsers'),
+      rescan: () => { this.setState({ scan: 'scanning' }); setTimeout(() => this.setState({ scan: 'done' }), 1100); }
+    };
+  }
+}
+</script>
+</body>
+</html>
