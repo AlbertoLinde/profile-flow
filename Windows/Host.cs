@@ -104,11 +104,58 @@ class Host : Form {
   Registry.CurrentUser.CreateSubKey(@"Software\RegisteredApplications").SetValue("ProfileFlow",key+@"\Capabilities");
   Process.Start("ms-settings:defaultapps?registeredAppUser=ProfileFlow");
  }
+
+ TrayMenu popup;
+ void ShowTray(){
+  Expire();
+  if(popup!=null)popup.Close();
+  var menu=popup=new TrayMenu(d.appearance);
+  menu.Closed+=(s,e)=>{if(popup==menu)popup=null;BeginInvoke(new Action(menu.Dispose));};
+  Action<Input> run=input=>BeginInvoke(new Action(()=>{
+   try{Api(input);}catch(Exception ex){MessageBox.Show(ex.Message,"ProfileFlow");}
+  }));
+  bool on=d.pause==null;
+  var status=on?"Routing on · "+d.rules.Count+(d.rules.Count==1?" rule":" rules"):
+   d.pause=="manual"?"Routing paused":"Paused until "+DateTimeOffset.FromUnixTimeMilliseconds(d.until).LocalDateTime.ToString("g");
+  var header=menu.AddRow("ProfileFlow",on?null:(Action)(()=>run(new Input{action="pause"})),detail:status,routing:on);
+  header.AccessibleName=on?"Pause routing":"Resume routing";
+  if(on){
+   menu.AddRow("For 1 hour",()=>run(new Input{action="pause",mode="1h"}),parent:header);
+   menu.AddRow("Until tomorrow",()=>run(new Input{action="pause",mode="tomorrow"}),parent:header);
+   menu.AddRow("Until I resume",()=>run(new Input{action="pause",mode="manual"}),parent:header);
+  }
+  menu.Divide();
+  var profiles=ps.Where(p=>p.visible).ToList();
+  Func<Profile,string> label=p=>profiles.Count(x=>x.name==p.name)>1?p.name+" · "+p.browser:p.name;
+  if(last!=null&&profiles.Count>0){
+   var recent=last;
+   var reopen=menu.AddRow("Reopen in…",detail:recent.host+recent.path);
+   foreach(var p in profiles)menu.AddRow(label(p),()=>{
+    if(last!=recent)return;
+    var rule=recent.Match(d.rules);
+    bool update=rule!=null&&rule.profileID!=p.id&&MessageBox.Show("Update the matching rule too?","ProfileFlow",MessageBoxButtons.YesNo)==DialogResult.Yes;
+    if(last==recent)run(new Input{action="reopen",profile=p.id,value=update?"update":""});
+   },person:p,parent:reopen);
+   menu.Divide();
+  }
+  int i=0;
+  foreach(var p in profiles){
+   i++;
+   menu.AddRow(label(p),()=>run(new Input{action="new",profile=p.id}),i<=9?"Ctrl+"+i:"",p);
+  }
+  if(i>0)menu.Divide();
+  foreach(var page in new[]{"Rules","Profiles","Settings"})
+   menu.AddRow(page+"…",()=>run(new Input{action="page",value=page}),"Ctrl+"+(page=="Settings"?",":page.Substring(0,1)));
+  menu.Divide();
+  menu.AddRow("Quit ProfileFlow",()=>run(new Input{action="quit"}),"Ctrl+Q");
+  menu.Open(Screen.FromPoint(Cursor.Position));
+ }
  void ShowPage(string page,string q=""){
+  if(page=="MenuBar"){ShowTray();return;}
   if(page!="Picker"&&windows.Restore(page))return;
   var edge=Browsers.Find(@"Microsoft\Edge\Application\msedge.exe")??Browsers.Find(@"Google\Chrome\Application\chrome.exe");
   if(edge==null)throw new Exception("Install Microsoft Edge or Chrome for the ProfileFlow window.");
-  string size=page=="Picker"?"440,590":page=="MenuBar"?"334,650":page=="Settings"?"780,790":page=="Onboarding"?"780,675":"1120,875";
+  string size=page=="Picker"?"440,590":page=="Settings"?"780,790":page=="Onboarding"?"780,675":"1120,875";
   Process.Start(new ProcessStartInfo(edge,"--user-data-dir=\""+Path.Combine(dir,"UI")+"\" --no-first-run --no-default-browser-check --disable-background-mode --window-size="+size+" --app="+baseURL+token+page+".dc.html"+q){UseShellExecute=false});
  }
  void Launch(string id,Link link){
@@ -127,7 +174,7 @@ class Host : Form {
  }
  public class Input {
   public string action,id,profile,key,value,mode,appearance,fallback,scopeName;
-  public bool alt,login,menubar;
+  public bool alt,login,menubar,fullTray;
   public int unknown,scope;
   public Profile[] profiles;
   public List<Rule> rules;
@@ -153,7 +200,7 @@ class Host : Form {
   switch(a.action){
    case "status":return new{http,https,isDefault=http&&https};
    case "window":return !test&&pages.Contains(a.value)&&windows.Attach(a.key,a.value);
-   case "state":return new{d=new{d.rules,d.pause,d.last,d.fallback,d.alt,d.scope,d.login,d.menubar,d.unknown,d.keys,d.appearance,d.until},ps,link,last,minutes=last==null?0:(int)(DateTime.Now-opened).TotalMinutes,http,https,isDefault=http&&https,desktop=!test};
+   case "state":return new{d=new{d.rules,d.pause,d.last,d.fallback,d.alt,d.scope,d.login,d.menubar,d.fullTray,d.unknown,d.keys,d.appearance,d.until},ps,link,last,minutes=last==null?0:(int)(DateTime.Now-opened).TotalMinutes,http,https,isDefault=http&&https,desktop=!test};
    case "pause":Pause(a.mode);break;
    case "page":if(!pages.Contains(a.value)||a.value=="Picker")throw new Exception("Invalid page.");if(!test)ShowPage(a.value);return true;
    case "scan":if(!test)ps=Browsers.Scan(d);break;
@@ -172,7 +219,7 @@ class Host : Form {
     if(!test&&a.login!=d.login)using(var k=Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run")){
      if(a.login)k.SetValue("ProfileFlow","\""+Application.ExecutablePath+"\" --tray");else k.DeleteValue("ProfileFlow",false);
     }
-    d.login=a.login;d.menubar=a.menubar;if(!test){tray.Visible=a.menubar;windows.Visibility(a.menubar);}
+    d.fullTray=a.fullTray;d.login=a.login;d.menubar=a.menubar;if(!test){tray.Visible=a.menubar;windows.Visibility(a.menubar);}
     d.alt=a.alt;d.appearance=a.appearance;d.unknown=a.unknown;d.scope=a.scope;d.fallback=a.fallback;break;
    case "keys":
     ChangeShortcut(a.key,a.value);break;
@@ -265,7 +312,7 @@ class Host : Form {
   ShowInTaskbar=false;
   Expire();tray=new NotifyIcon();RefreshTray();tray.Visible=d.menubar;windows.Visibility(d.menubar);
   SystemEvents.UserPreferenceChanged+=PreferencesChanged;
-  tray.MouseClick+=(s,e)=>{if(e.Button==MouseButtons.Left&&windows.Restore(null))return;ShowPage("MenuBar");};
+  tray.MouseClick+=(s,e)=>{if(e.Button==MouseButtons.Left&&d.fullTray)ShowPage("Rules");else ShowPage("MenuBar");};
   Application.ApplicationExit+=(s,e)=>{SystemEvents.UserPreferenceChanged-=PreferencesChanged;windows.Release();tray.Dispose();if(glyph!=null)glyph.Dispose();};
   Bind();SafeRoute(arg,altAtStart);
  }

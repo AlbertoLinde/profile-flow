@@ -5,7 +5,7 @@ const path=require("node:path");
 const state={action:"state",id:"test"};
 const rule={id:"rule1",type:"path",pattern:"halcyon.slack.com/archives/*",profileID:"work",on:true,origin:"Learned Dec 17"};
 const steps=[
- [state,s=>assert.equal(s.link.domain,"slack.com")],
+ [state,s=>{assert.equal(s.link.domain,"slack.com");assert.equal(s.d.fullTray,false)}],
  [{action:"pause",mode:"1h"}],
  [state,s=>assert(s.d.pause==="1h"&&s.d.until>Date.now())],
  [{action:"pause",mode:null}],
@@ -28,8 +28,8 @@ const steps=[
  [{action:"keys",key:"clip",value:"Alt+F8"}],
  [state,s=>assert.equal(s.d.keys.clip,"Alt+F8")],
  [{action:"keys",key:"clip",value:"Ctrl+Shift+P"}],
- [{action:"prefs",appearance:"dark",unknown:2,scope:1,fallback:"personal",menubar:true,login:false,alt:true}],
- [state,s=>{assert.equal(s.d.keys.clip,"Ctrl+Shift+P");assert.equal(s.d.appearance,"dark");assert.equal(s.d.rules.length,1)}],
+ [{action:"prefs",appearance:"dark",unknown:2,scope:1,fallback:"personal",fullTray:true,menubar:true,login:false,alt:true}],
+ [state,s=>{assert.equal(s.d.keys.clip,"Ctrl+Shift+P");assert.equal(s.d.fullTray,true);assert.equal(s.d.appearance,"dark");assert.equal(s.d.rules.length,1)}],
  [{action:"release",id:"test"}],
  [state,s=>assert.equal(s.link,null)]
 ];

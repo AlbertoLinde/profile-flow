@@ -149,7 +149,7 @@ class Component extends DCLogic {
           select('scope', 'Suggested match for new rules', 'Smart picks subdomains for workspaces, domains elsewhere'),
           ...(s.sel.unknown===3 ? [] : [toggle('alt', 'Hold Alt while clicking to always ask', '')])
         ] },
-        { title: 'System', rows: [ toggle('login', 'Launch at login', ''), toggle('menubar', 'Show in system tray', 'Quick access to pause, profiles and rules') ] },
+        { title: 'System', rows: [ toggle('login', 'Launch at login', ''), toggle('menubar', 'Show in system tray', 'Quick access to pause, profiles and rules'), toggle('fullTray', 'Open full window on tray click', 'Left-click opens Rules. Right-click keeps the compact menu.') ] },
         { title: 'Appearance', rows: [ { label: 'Theme', isSeg: true, options: [['system','System'],['light','Light'],['dark','Dark']].map(([id, l]) => { const on = s.appearance === id;
           return { label: l, on, segBg: on ? t.segOn : 'transparent', segFg: on ? t.text : t.text2, weight: on ? 600 : 500, shadow: on ? t.segShadow : 'none', pick: () => this.setState({ appearance: id }) }; }) } ] }
       ];

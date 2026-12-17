@@ -29,7 +29,7 @@ using System.Reflection;
 "@ | Set-Content -LiteralPath $info -Encoding UTF8
         $options += $info
     }
-    try { & $compiler @options Host.cs Engine.cs Tray.cs DefaultBrowser.cs }
+    try { & $compiler @options Host.cs Engine.cs Tray.cs TrayMenu.cs DefaultBrowser.cs }
     finally { if ($info) { Remove-Item -LiteralPath $info } }
     if ($LASTEXITCODE -ne 0) { throw 'Windows client compilation failed.' }
 } finally { Pop-Location }

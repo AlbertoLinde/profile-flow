@@ -65,7 +65,7 @@ window.PF = (() => {
   const settings = () => ({
     tab:'general', appearance:d.appearance, open:null, hov:null, rec:null, exported:false,
     sel:{unknown:d.unknown,scope:d.scope,fallback:Math.max(0,profiles.findIndex(p=>p.id===d.fallback))},
-    tog:{alt:d.alt,login:d.login,menubar:d.menubar}
+    tog:{alt:d.alt,login:d.login,menubar:d.menubar,fullTray:!!d.fullTray}
   });
   const scopes = () => [
     {id:'domain',label:'Domain',pattern:link.domain,desc:'All of '+link.domain},

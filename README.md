@@ -15,6 +15,8 @@ A teammate sends a Slack link. You click it, land in your personal Chrome profil
 
 **ProfileFlow opens each link in the browser profile you choose.** Tell it once that `studio.slack.com` belongs in **Work** and `friends.slack.com` belongs in **Personal**. Both can stay signed in. ProfileFlow waits in the macOS menu bar or Windows system tray.
 
+On Windows, click the tray icon for a compact menu. To open Rules on left-click, enable **Settings → General → System → Open full window on tray click**. Right-click always opens the compact menu.
+
 ## Install
 
 See [all releases](https://github.com/AlbertoLinde/profile-flow/releases) for the latest packages. The direct links below are for the 1.1 preview.

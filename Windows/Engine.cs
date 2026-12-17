@@ -22,7 +22,7 @@ class Data {
  public Dictionary<string,Profile> profiles=new Dictionary<string,Profile>();
  public string pause,last,fallback,appearance="system";
  public long until;
- public bool onboard,alt=true,menubar=true,login;
+ public bool onboard,alt=true,menubar=true,fullTray,login;
  public int unknown,scope;
  public Dictionary<string,string> scopes=new Dictionary<string,string>();
  public Dictionary<string,string> keys=new Dictionary<string,string>{{"clip","Ctrl+Alt+L"},{"pause","Ctrl+Alt+P"},{"rules","Ctrl+Alt+R"}};
