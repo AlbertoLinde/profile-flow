@@ -2,9 +2,9 @@
 
 Abre enlaces HTTP y HTTPS en el perfil de navegador elegido. La primera elección puede crear una regla de dominio, subdominio, ruta o URL exacta. La prioridad va de la URL exacta a la ruta más larga, el subdominio y el dominio. Entre dos reglas equivalentes gana la más reciente.
 
-## Descargas privadas · v1.1
+## Descargas · v1.1
 
-Inicia sesión con una cuenta que tenga acceso al repositorio. En la [versión preliminar](https://github.com/AlbertoLinde/profile-flow/releases/tag/v1.1) encontrarás los dos paquetes y las [sumas SHA-256](https://github.com/AlbertoLinde/profile-flow/releases/download/v1.1/SHA256SUMS.txt). Los archivos «Source code» contienen el código fuente.
+En la [versión preliminar](https://github.com/AlbertoLinde/profile-flow/releases/tag/v1.1) encontrarás los dos paquetes y las [sumas SHA-256](https://github.com/AlbertoLinde/profile-flow/releases/download/v1.1/SHA256SUMS.txt). Los archivos «Source code» contienen el código fuente.
 
 - **[macOS 14 o posterior](https://github.com/AlbertoLinde/profile-flow/releases/download/v1.1/ProfileFlow-macOS.zip)** · Descomprime el ZIP y mueve ProfileFlow.app a Aplicaciones. Funciona con Apple silicon e Intel. La firma es ad hoc y Apple aún no ha notarizado esta versión. Si macOS impide abrirla, puedes compilarla con Homebrew siguiendo las instrucciones de esta guía.
 - **[Windows x64](https://github.com/AlbertoLinde/profile-flow/releases/download/v1.1/ProfileFlow-Windows-x64.zip)** · El ZIP contiene ProfileFlow.exe. Necesitas Edge o Chrome para mostrar la interfaz.

@@ -25,11 +25,11 @@ A teammate sends a Slack link. You click it, land in your personal Chrome profil
 [Release notes](https://github.com/AlbertoLinde/profile-flow/releases/tag/v1.1) · [SHA-256 checksums](https://github.com/AlbertoLinde/profile-flow/releases/download/v1.1/SHA256SUMS.txt) · [Build and test results](https://github.com/AlbertoLinde/profile-flow/actions/runs/50099867446)
 
 > [!IMPORTANT]
-> This private preview requires GitHub repository access. The Mac build has an ad hoc signature and has not been notarized. Windows builds are unsigned. If your system blocks a download, you can [build from source](#development).
+> ProfileFlow 1.1 is a preview. The Mac build has an ad hoc signature and has not been notarized. Windows builds are unsigned. If your system blocks a download, you can [build from source](#development).
 
 ### Homebrew
 
-The local Cask builds ProfileFlow on your Mac and installs it in `/Applications`. You need **Homebrew**, **Xcode 16+**, **Node.js 20+** and access to this repository. A public tap is still pending.
+The local Cask builds ProfileFlow on your Mac and installs it in `/Applications`. You need **Homebrew**, **Xcode 16+** and **Node.js 20+**. A public tap is still pending.
 
 ```sh
 git clone --branch v1.1 https://github.com/AlbertoLinde/profile-flow.git
