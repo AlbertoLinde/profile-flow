@@ -34,14 +34,28 @@ class Host : Form {
  static string[] names={"clip","pause","rules"};
  [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr hwnd,int id,uint mod,int vk);
  [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr hwnd,int id);
- bool Bind(){
-  bool ok=true;
-  for(int i=0;i<3;i++)UnregisterHotKey(Handle,i+1);
-  for(int i=0;i<3;i++){
-   var k=d.keys[names[i]].Split('+');
-   uint m=(uint)((k.Contains("Alt")?1:0)|(k.Contains("Ctrl")?2:0)|(k.Contains("Shift")?4:0));
-   if(m==0||k.Last().Length!=1||!RegisterHotKey(Handle,i+1,m|16384,k.Last()[0]))ok=false;
-  }return ok;
+ bool BindOne(int id,string value){
+  var k=value.Split('+');
+  uint m=(uint)((k.Contains("Alt")?1:0)|(k.Contains("Ctrl")?2:0)|(k.Contains("Shift")?4:0));
+  int vk=k.Last().Length==1?(int)k.Last()[0]:(int)Keys.F1+Int32.Parse(k.Last().Substring(1))-1;
+  return RegisterHotKey(Handle,id,m|16384,vk);
+ }
+ void Bind(){
+  for(int i=0;i<names.Length;i++)BindOne(i+1,d.keys[names[i]]);
+ }
+ void ChangeShortcut(string key,string value){
+  int id=Array.IndexOf(names,key)+1;
+  if(id==0||!System.Text.RegularExpressions.Regex.IsMatch(value??"",@"\A(?:Ctrl\+(?:Alt\+)?|Alt\+)(?:Shift\+)?(?:[A-Z0-9]|F(?:[1-9]|10|11))\z"))
+   throw new Exception("Use Ctrl or Alt with a letter, number or F1–F11.");
+  if(d.keys.Any(pair=>pair.Key!=key&&pair.Value==value))throw new Exception("Already used by ProfileFlow. Choose another shortcut.");
+  if(!test){
+   UnregisterHotKey(Handle,id);
+   if(!BindOne(id,value)){
+    BindOne(id,d.keys[key]);
+    throw new Exception("Shortcut unavailable. Choose another combination.");
+   }
+  }
+  d.keys[key]=value;
  }
  protected override void WndProc(ref Message m){
   if(m.Msg==0x312){
@@ -103,6 +117,7 @@ class Host : Form {
  }
  void Route(string arg,bool force,bool altPressed=false){
   if(arg=="--tray")return;
+  if(arg=="--welcome"){ShowPage("Onboarding");return;}
   if(arg==""){ShowPage(d.onboard?"Rules":"Onboarding");return;}
   var link=new Link(arg);Expire();
   string id=link.Target(d,ps,force||((d.alt||d.unknown==3)&&(altPressed||AltHeld())));
@@ -160,8 +175,7 @@ class Host : Form {
     d.login=a.login;d.menubar=a.menubar;if(!test){tray.Visible=a.menubar;windows.Visibility(a.menubar);}
     d.alt=a.alt;d.appearance=a.appearance;d.unknown=a.unknown;d.scope=a.scope;d.fallback=a.fallback;break;
    case "keys":
-    string old=d.keys[a.key];d.keys[a.key]=a.value;
-    if(!test&&!Bind()){d.keys[a.key]=old;Bind();throw new Exception("Shortcut unavailable.");}break;
+    ChangeShortcut(a.key,a.value);break;
    case "open":
     if(link==null)throw new Exception("This link has expired.");
     if(a.rules!=null)Validate(a.rules.Single());

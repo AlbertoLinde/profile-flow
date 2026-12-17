@@ -155,7 +155,7 @@ class Component extends DCLogic {
       ];
     } else if (s.tab === 'shortcuts') {
       groups = [
-        { title: 'Global', rows: [ record('clip', 'Show picker for copied link', ['⌥', 'Ctrl+', 'L']), record('pause', 'Pause or resume routing', ['⌃', '⌥', 'P']), record('rules', 'Open Rules', ['⌥', 'Ctrl+', 'R']) ] },
+        { title: 'Global', rows: [ record('clip', 'Show picker for copied link', ['⌥', 'Ctrl+', 'L']), record('pause', 'Pause or resume routing', ['⌃', '⌥', 'P']), record('rules', 'Open Rules', ['⌥', 'Ctrl+', 'R']), {label:'Welcome screen',isButton:true,button:'Show welcome',btnFg:t.text,act:()=>PF.api('page',{value:'Onboarding'})} ] },
         { title: 'In the Profile Picker', rows: [ keys('Open in profile', ['1', '–', '9']), keys('Move selection', ['↑', '↓']), keys('Open and remember', ['↵']), keys('Open once, don’t remember', ['Ctrl', '↵']), keys('Next match scope', ['⇥']), keys('Cancel', ['esc']) ] }
       ];
     } else {

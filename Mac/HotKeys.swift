@@ -62,7 +62,17 @@ final class HotKeys {
               let name = event.charactersIgnoringModifiers?.uppercased(), !name.isEmpty else {
             throw NSError(domain: "ProfileFlow", code: 1, userInfo: [NSLocalizedDescriptionKey: "Include Command, Option or Control."])
         }
-        let key = Key(code: UInt32(event.keyCode), flags: flags, label: label + name)
+        try replace(index, with: Key(code: UInt32(event.keyCode), flags: flags, label: label + name))
+    }
+
+    func resetPicker() throws {
+        try replace(0, with: Key(code: UInt32(kVK_ANSI_L), flags: UInt32(optionKey | cmdKey), label: "⌥⌘L"))
+    }
+
+    private func replace(_ index: Int, with key: Key) throws {
+        if keys.indices.contains(where: { $0 != index && keys[$0].code == key.code && keys[$0].flags == key.flags }) {
+            throw NSError(domain: "ProfileFlow", code: 3, userInfo: [NSLocalizedDescriptionKey: "Already used by ProfileFlow. Choose another shortcut."])
+        }
         if key.code == keys[index].code && key.flags == keys[index].flags && refs[index] != nil { return }
         guard let next = register(key, index: index) else {
             throw NSError(domain: "ProfileFlow", code: 2, userInfo: [NSLocalizedDescriptionKey: "That shortcut is already in use."])

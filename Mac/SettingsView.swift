@@ -178,6 +178,10 @@ struct SettingsView: View {
                     }.buttonStyle(.plain)
                 }
             }
+            line
+            row("Welcome screen") {
+                Button("Show welcome") { stopRecording(); app.showWelcome() }.buttonStyle(PFButton())
+            }
         }
         PFCard(title: "In the Profile Picker") {
             row("Open in profile") { keys(["1", "–", "9"]) }

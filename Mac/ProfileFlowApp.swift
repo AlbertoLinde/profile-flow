@@ -142,8 +142,17 @@ final class AppState: ObservableObject {
         }
         rescan()
         if !defaults.bool(forKey: "onboarded") && pending.isEmpty {
-            show("Welcome", size: CGSize(width: 760, height: 600)) { OnboardingView() }
+            showWelcome()
         }
+    }
+
+    func showWelcome() {
+        show("Welcome", size: CGSize(width: 760, height: 600)) { OnboardingView() }
+    }
+
+    func resetPickerShortcut() throws {
+        try hotkeys?.resetPicker()
+        shortcuts = hotkeys?.labels ?? []
     }
 
     func rescan() {

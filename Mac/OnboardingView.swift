@@ -46,9 +46,10 @@ struct OnboardingView: View {
 
     private var welcome: some View {
         VStack(spacing: 0) {
-            Logo(size: 72).padding(.bottom, 24)
+            Logo(size: 72).padding(.bottom, 16)
             heading("Every link, in the right profile", "ProfileFlow sits between your apps and your browsers. Choose a profile once, and it remembers where each site belongs.")
-            VStack(alignment: .leading, spacing: 12) {
+            PickerShortcutEditor().padding(.top, 18)
+            VStack(alignment: .leading, spacing: 8) {
                 ForEach(["No setup — rules are learned as you click links",
                          "Works with Chrome, Firefox, Edge, Brave and Safari",
                          "Lives quietly in your menu bar"], id: \.self) { text in
@@ -58,7 +59,7 @@ struct OnboardingView: View {
                         Text(text)
                     }
                 }
-            }.padding(.top, 28)
+            }.padding(.top, 8)
         }
     }
 
@@ -203,5 +204,117 @@ struct OnboardingView: View {
         }
         .padding(.horizontal, 20).frame(height: 64).background(t.sidebar)
         .overlay(alignment: .top) { Rectangle().fill(t.border).frame(height: 1) }
+    }
+}
+
+private struct PickerShortcutEditor: View {
+    @EnvironmentObject private var app: AppState
+    @Environment(\.pf) private var t
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @State private var monitor: Any?
+    @State private var message = ""
+    @State private var saved = false
+    @State private var pressed = Set<Int>()
+    @State private var replay = 0
+
+    private var listening: Bool { monitor != nil }
+    private var label: String { app.shortcuts.first ?? "⌥⌘L" }
+    private var keys: [String] {
+        if label == "Unavailable" { return ["Set shortcut"] }
+        let modifiers = label.prefix { "⌃⌥⇧⌘".contains($0) }
+        return modifiers.map { String($0) } + [String(label.dropFirst(modifiers.count))]
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Text("Open a copied link in the profile picker").pfFont(14, .semibold)
+            Button(action: toggle) {
+                HStack(spacing: 10) {
+                    ForEach(keys.indices, id: \.self) { i in
+                        keycap(keys[i], accent: i == keys.count - 1, down: listening || pressed.contains(i))
+                    }
+                }.padding(.top, 12).padding(.bottom, 18).padding(.horizontal, 12).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Change shortcut for copied links")
+            .accessibilityValue(label)
+            Text(message.isEmpty ? "Click the keys to change your shortcut." : message)
+                .pfFont(13).foregroundStyle(saved ? t.green : t.accentText).frame(height: 20)
+            Button("Restore default") {
+                stop()
+                save { try app.resetPickerShortcut() }
+            }.buttonStyle(.plain).pfFont(12).foregroundStyle(t.accentText)
+                .frame(height: 26).opacity(label == "⌥⌘L" ? 0 : 1)
+                .disabled(label == "⌥⌘L").accessibilityHidden(label == "⌥⌘L")
+        }
+        .task(id: replay) {
+            pressed.removeAll()
+            guard !reduce, !listening else { return }
+            do {
+                for _ in 0..<2 {
+                    try await Task.sleep(for: .milliseconds(260))
+                    for i in keys.indices {
+                        pressed.insert(i)
+                        try await Task.sleep(for: .milliseconds(130))
+                    }
+                    try await Task.sleep(for: .milliseconds(170))
+                    pressed.removeAll()
+                    try await Task.sleep(for: .milliseconds(1100))
+                }
+            } catch {}
+        }
+        .onDisappear { stop() }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { _ in
+            if listening { stop() }
+        }
+    }
+
+    private func keycap(_ name: String, accent: Bool, down: Bool) -> some View {
+        let rim = accent ? Color(pf: "4242AD") : t.borderStrong
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        let colors = accent ? [Color(pf: "8585F4"), Color(pf: "5656CF")] : [t.segmentOn, t.field]
+        let depth: CGFloat = down && !reduce ? 4 : 0
+        return Text(name).pfFont(name.count > 1 ? 15 : 23, .semibold)
+            .foregroundStyle(accent ? t.white : t.text).padding(.horizontal, 12).frame(minWidth: 58, minHeight: 53)
+            .background(LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom), in: shape)
+            .overlay(shape.stroke(listening ? t.branch : rim, lineWidth: 1))
+            .background(shape.fill(rim).offset(y: 5 - depth))
+            .shadow(color: down ? t.accent.opacity(0.35) : .black.opacity(0.13), radius: 5, y: down ? 0 : 7)
+            .offset(y: depth).animation(reduce ? nil : .spring(response: 0.26, dampingFraction: 0.68), value: down)
+    }
+
+    private func stop() {
+        if let monitor { NSEvent.removeMonitor(monitor) }
+        monitor = nil
+        message = ""
+        saved = false
+    }
+
+    private func save(_ action: () throws -> Void) {
+        do {
+            try action()
+            saved = true
+            message = "Shortcut saved. Click the keys to change it."
+            replay += 1
+        } catch { message = error.localizedDescription }
+    }
+
+    private func toggle() {
+        if listening { stop(); return }
+        saved = false
+        message = "Press a shortcut with ⌘, ⌥ or ⌃. Esc to cancel."
+        monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            if event.isARepeat { return nil }
+            if event.keyCode == 53 { stop(); return nil }
+            if event.keyCode == 48 { stop(); return event }
+            guard !event.modifierFlags.intersection([.command, .option, .control]).isEmpty else {
+                message = "Include ⌘, ⌥ or ⌃. Esc to cancel."
+                return nil
+            }
+            stop()
+            save { try app.record(0, event: event) }
+            return nil
+        }
+        replay += 1
     }
 }

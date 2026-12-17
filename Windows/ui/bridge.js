@@ -3,13 +3,13 @@
 window.PF = (() => {
   const page = location.pathname.split('/').pop().split('.')[0];
   const id = new URLSearchParams(location.search).get('id');
-  function api(action, values = {}) {
+  function api(action, values = {}, onError = alert) {
     const req = new XMLHttpRequest();
     req.open('POST','api',false);
     req.setRequestHeader('X-ProfileFlow','app');
     req.send(encodeURIComponent(JSON.stringify({action,...values})));
     const result = JSON.parse(req.responseText);
-    if (result && result.error) { alert(result.error); return false; }
+    if (result && result.error) { onError(result.error); return false; }
     return result;
   }
   const state = api('state',{id}), d = state.d, link = state.link;
@@ -156,10 +156,31 @@ window.PF = (() => {
     if(page==='Picker'&&patch.scope)manual=true;
     return true;
   }
+  const defaultClip='Ctrl+Alt+L';
+  function saveClip(c,value){
+    const reject=clipMessage=>c.setState({clipMessage,clipError:true,rec:null});
+    if(!api('keys',{key:'clip',value},reject))return;
+    d.keys.clip=value;
+    c.setState({rec:null,clipMessage:'Shortcut saved. Click the keys to change it.',clipError:false});
+  }
   function render(c,v) {
     component=c;v.finish=finish;
     const s=c.s();
     v.visibleCount=String(visible.length);
+    if(page==='Onboarding'&&s.step===0){
+      const listening=s.rec==='clip';
+      Object.assign(v,{
+        chordClass:'chord'+(dark()?' night':'')+(listening?' listening':''),
+        caps:d.keys.clip.split('+').map((name,i)=>({name,delay:(0.25+i*0.135)+'s'})),
+        clipLabel:'Change shortcut for copied links, '+d.keys.clip,
+        recordClip:()=>c.setState({rec:listening?null:'clip',clipMessage:'',clipError:false}),
+        stopClip:()=>{if(c.s().rec)c.setState({rec:null,clipMessage:''})},
+        resetClip:()=>saveClip(c,defaultClip),
+        resetVisibility:d.keys.clip===defaultClip?'hidden':'visible',
+        clipHint:s.clipMessage||(listening?'Press a shortcut with Ctrl or Alt. Esc to cancel.':'Click the keys to change your shortcut.'),
+        clipColor:s.clipMessage&&!s.clipError?v.t.greenText:v.t.accentText
+      });
+    }
     if(page==='MenuBar'){
       const last=state.last;
       v.hasLast=!!last;
@@ -237,12 +258,20 @@ window.PF = (() => {
         let sel=(s.sel+(k==='ArrowDown'?1:-1)+profiles.length)%profiles.length;
         c.setState({sel});document.querySelectorAll('section button')[sel]?.scrollIntoView({block:'nearest'});
       }else return;
-    }else if(page==='Settings'&&s.rec){
-      if(k==='Escape')c.setState({rec:null});
-      else if(/^[a-z0-9]$/i.test(k)&&(cmd||e.altKey)){
-        let value=[cmd?'Ctrl':'',e.altKey?'Alt':'',e.shiftKey?'Shift':'',k.toUpperCase()].filter(Boolean).join('+');
-        if(api('keys',{key:s.rec,value}))d.keys[s.rec]=value;
-        c.setState({rec:null});
+    }else if((page==='Settings'||page==='Onboarding')&&s.rec){
+      if(k==='Escape'||k==='Tab'){
+        c.setState({rec:null,clipMessage:''});
+        if(k==='Tab')return;
+      }else if(!e.repeat&&!['Control','Alt','Shift','Meta'].includes(k)){
+        const key=/^Digit\d$/.test(e.code)?e.code.slice(-1):k.toUpperCase();
+        if(!e.metaKey&&/^(?:[A-Z0-9]|F(?:[1-9]|10|11))$/.test(key)&&(cmd||e.altKey)){
+          const value=[cmd?'Ctrl':'',e.altKey?'Alt':'',e.shiftKey?'Shift':'',key].filter(Boolean).join('+');
+          if(page==='Onboarding')saveClip(c,value);
+          else {
+            if(api('keys',{key:s.rec,value}))d.keys[s.rec]=value;
+            c.setState({rec:null});
+          }
+        }else if(page==='Onboarding')c.setState({clipError:true,clipMessage:'Use Ctrl or Alt with a letter, number or F1–F11. Esc cancels.'});
       }
     }else if(page==='Rules'){
       if(s.sheet){
@@ -284,7 +313,7 @@ window.PF = (() => {
   window.addEventListener('focus',()=>{
     if(!component||page==='Picker')return;
     let next=api('state');
-    if(page==='Onboarding'||page==='Settings'){refreshStatus(next);return;}
+    if(page==='Onboarding'||page==='Settings'){d.keys=next.d.keys;refreshStatus(next);component.forceUpdate();return;}
     if(page==='Rules'&&component.s().sheet)return;
     if(['Rules','Profiles','MenuBar'].includes(page)&&
        (JSON.stringify(next.d)!==JSON.stringify(d)||JSON.stringify(next.ps)!==JSON.stringify(state.ps))){
