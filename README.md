@@ -17,6 +17,8 @@ A teammate sends a Slack link. You click it, land in your personal Chrome profil
 
 ## Install
 
+See [all releases](https://github.com/AlbertoLinde/profile-flow/releases) for the latest packages. The direct links below are for the 1.1 preview.
+
 | Platform | Download | After extracting |
 | --- | --- | --- |
 | **macOS 14+** · Apple silicon and Intel | [ProfileFlow-macOS.zip](https://github.com/AlbertoLinde/profile-flow/releases/download/v1.1/ProfileFlow-macOS.zip) | Move `ProfileFlow.app` to **Applications** and open it. |
@@ -29,16 +31,21 @@ A teammate sends a Slack link. You click it, land in your personal Chrome profil
 
 ### Homebrew
 
-The local Cask builds ProfileFlow on your Mac and installs it in `/Applications`. You need **Homebrew**, **Xcode 16+** and **Node.js 20+**. A public tap is still pending.
+Install the prebuilt universal app from the [ProfileFlow tap](https://github.com/AlbertoLinde/homebrew-tap). No compiler is required.
 
 ```sh
-git clone --branch v1.1 https://github.com/AlbertoLinde/profile-flow.git
-cd profile-flow
-bash Homebrew/install.sh
+brew install --cask albertolinde/tap/profileflow
 open /Applications/ProfileFlow.app
 ```
 
-Keep the checkout and its generated ZIP for local reinstalls. To remove the Cask, first switch your default browser back, then run `brew uninstall --cask local/profileflow/profileflow`.
+To update, quit ProfileFlow and run `brew update && brew upgrade --cask albertolinde/tap/profileflow`. To remove it, switch your default browser back and run `brew uninstall --cask albertolinde/tap/profileflow`.
+
+<details>
+<summary>Build a local Cask instead</summary>
+
+With Xcode 16+, Homebrew and Node.js 20+ installed, run `bash Homebrew/install.sh` from the repository root. This option builds locally and uses a separate tap. Keep the checkout and its generated ZIP for reinstalls. Remove the local Cask with `brew uninstall --cask local/profileflow/profileflow` before switching to the public tap.
+
+</details>
 
 ## Your first rule
 
@@ -142,4 +149,4 @@ bash build-mac.sh --run
 
 The [CI workflow](.github/workflows/build.yml) runs the [Swift tests](Tests) on both platforms. It checks the universal Mac binary, installs the Cask, verifies the welcome window and uninstalls the app. Windows tests cover rule matching, the host, six embedded screens and the Swift bridge.
 
-[Build guide in Spanish](docs/Guia.md) · [Public Suffix List attribution · MPL 2.0](Engine/public_suffix.md)
+[Release automation](docs/Releases.md) · [Build guide in Spanish](docs/Guia.md) · [Public Suffix List attribution · MPL 2.0](Engine/public_suffix.md)

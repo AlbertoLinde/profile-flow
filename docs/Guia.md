@@ -4,6 +4,8 @@ Abre enlaces HTTP y HTTPS en el perfil de navegador elegido. La primera elecció
 
 ## Descargas · v1.1
 
+Consulta [todas las versiones](https://github.com/AlbertoLinde/profile-flow/releases) para ver los últimos paquetes.
+
 En la [versión preliminar](https://github.com/AlbertoLinde/profile-flow/releases/tag/v1.1) encontrarás los dos paquetes y las [sumas SHA-256](https://github.com/AlbertoLinde/profile-flow/releases/download/v1.1/SHA256SUMS.txt). Los archivos «Source code» contienen el código fuente.
 
 - **[macOS 14 o posterior](https://github.com/AlbertoLinde/profile-flow/releases/download/v1.1/ProfileFlow-macOS.zip)** · Descomprime el ZIP y mueve ProfileFlow.app a Aplicaciones. Funciona con Apple silicon e Intel. La firma es ad hoc y Apple aún no ha notarizado esta versión. Si macOS impide abrirla, puedes compilarla con Homebrew siguiendo las instrucciones de esta guía.
@@ -31,7 +33,18 @@ Los ajustes y las reglas están en %LOCALAPPDATA%\ProfileFlow\settings.json. El 
 
 ## Homebrew en macOS 14 o posterior
 
-Para instalar desde el código fuente, usa un Mac con Xcode 16 o posterior seleccionado, Homebrew y Node.js 20 o posterior. Si ya estás en la raíz del proyecto, omite los dos primeros comandos.
+Para instalar la aplicación ya compilada desde el [tap público](https://github.com/AlbertoLinde/homebrew-tap), solo necesitas Homebrew.
+
+```bash
+brew install --cask albertolinde/tap/profileflow
+open /Applications/ProfileFlow.app
+```
+
+Para actualizar, cierra la aplicación y ejecuta `brew update && brew upgrade --cask albertolinde/tap/profileflow`. Para quitarla, cambia el navegador predeterminado y usa `brew uninstall --cask albertolinde/tap/profileflow`.
+
+### Alternativa local
+
+Si utilizabas el Cask local, quítalo antes de cambiar al tap público. Para instalar desde el código fuente, usa un Mac con Xcode 16 o posterior seleccionado, Homebrew y Node.js 20 o posterior. Si ya estás en la raíz del proyecto, omite los dos primeros comandos.
 
 ```bash
 git clone --branch v1.1 https://github.com/AlbertoLinde/profile-flow.git
@@ -44,20 +57,9 @@ El script compila y comprueba la aplicación, prepara un tap local y ejecuta la 
 
 En Settings → General elige **Only ask with ⌥ + click** para abrir los enlaces con las reglas o el perfil de respaldo. Con una URL copiada, ⌥⌘L abre el selector.
 
-### Distribución con un tap propio
+### Publicación automática
 
-El Cask local está probado. El tap público sigue pendiente. GitHub Actions compila la aplicación y comprueba la instalación, el arranque y la desinstalación. El flujo genera los archivos de distribución y deja la publicación en manos del responsable del proyecto.
-
-Para distribución, en un Mac con certificado Developer ID Application y un perfil de notarytool ya configurado en el llavero, sustituye los valores de ejemplo y ejecuta
-
-```bash
-GITHUB_REPOSITORY=AlbertoLinde/profile-flow \
-DEVELOPER_ID="Developer ID Application: NOMBRE (TEAMID)" \
-NOTARY_PROFILE="PERFIL_DEL_LLAVERO" bash build-mac.sh
-shasum -a 256 -c ProfileFlow-macOS.zip.sha256
-```
-
-El proceso firma la app, envía el paquete a Apple, adjunta el comprobante y vuelve a calcular el SHA-256 del ZIP final. Requiere Node para generar el Cask. Publica el ZIP y su archivo .sha256 con una etiqueta nueva que corresponda a la versión compilada. Conserva los archivos de la versión preliminar v1.1. Copia el archivo generado .derived/Casks/profileflow.rb en Casks/profileflow.rb del repositorio AlbertoLinde/homebrew-tap. El Cask debe corresponder al mismo ZIP. Después de publicar ambos, el comando de instalación será `brew install --cask AlbertoLinde/tap/profileflow`. Para futuras versiones actualiza MARKETING_VERSION y CURRENT_PROJECT_VERSION en Xcode y usa una nueva etiqueta v seguida de la versión.
+Los cambios de código en `main` ejecutan las pruebas y preparan los ZIP. Una etiqueta de versión nueva en un commit de `main` activa la publicación tras las comprobaciones. El tap busca versiones nuevas cada hora y verifica los archivos antes de actualizar la fórmula Cask. Consulta [el procedimiento de publicación](Releases.md).
 
 ## Compilación directa en macOS 14 o posterior
 
