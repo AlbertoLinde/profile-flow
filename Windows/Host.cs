@@ -308,6 +308,7 @@ class Host : Form {
   }
   ps=Browsers.Scan(d);
   if(String.IsNullOrEmpty(d.fallback)&&ps.Count>0)d.fallback=(ps.FirstOrDefault(p=>p.visible)??ps[0]).id;
+  Text=BrokerCaption(new Uri(baseURL));
   File.WriteAllText(Path.Combine(dir,"endpoint"),baseURL+token);
   ShowInTaskbar=false;
   Expire();tray=new NotifyIcon();RefreshTray();tray.Visible=d.menubar;windows.Visibility(d.menubar);
@@ -315,6 +316,22 @@ class Host : Form {
   tray.MouseClick+=(s,e)=>{if(e.Button==MouseButtons.Left&&d.fullTray)ShowPage("Rules");else ShowPage("MenuBar");};
   Application.ApplicationExit+=(s,e)=>{SystemEvents.UserPreferenceChanged-=PreferencesChanged;windows.Release();tray.Dispose();if(glyph!=null)glyph.Dispose();};
   Bind();SafeRoute(arg,altAtStart);
+ }
+ // Windows grants foreground rights to the URL handler, not the resident tray process.
+ // Locate the hidden form without exposing the private endpoint token in its caption.
+ static string BrokerCaption(Uri endpoint){return "ProfileFlow broker "+endpoint.Port;}
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern IntPtr FindWindow(string cls,string title);
+ [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window,out int pid);
+ [DllImport("user32.dll")] static extern bool AllowSetForegroundWindow(int pid);
+ static void ForwardActivation(Uri endpoint){
+  int pid;
+  var window=FindWindow(null,BrokerCaption(endpoint));
+  if(window==IntPtr.Zero||GetWindowThreadProcessId(window,out pid)==0||pid<=0)return;
+  try{
+   using(var broker=Process.GetProcessById(pid))
+    if(String.Equals(broker.MainModule.FileName,Application.ExecutablePath,StringComparison.OrdinalIgnoreCase))
+     AllowSetForegroundWindow(pid);
+  }catch(ArgumentException){}catch(InvalidOperationException){}catch(System.ComponentModel.Win32Exception){}
  }
  [STAThread] static int Main(string[] args){
   try{
@@ -337,6 +354,7 @@ class Host : Form {
     if(!first){
      for(int i=0;i<20;i++)try{
       var addr=new Uri(File.ReadAllText(Path.Combine(dir,"endpoint"))+"route");if(addr.Host!="127.0.0.1")return 1;
+      if(arg!="--tray")ForwardActivation(addr);
       using(var client=new WebClient()){client.Proxy=null;if(alt)client.Headers.Add("X-ProfileFlow-Alt","1");client.Headers.Add("X-ProfileFlow","app");client.UploadString(addr,Uri.EscapeDataString(arg));}return 0;
      }catch{Thread.Sleep(100);}
      return 1;

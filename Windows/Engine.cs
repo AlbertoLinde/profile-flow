@@ -122,11 +122,16 @@ class Browsers {
   }
   return list.OrderBy(p=>p.order).ToList();
  }
+ [System.Runtime.InteropServices.DllImport("user32.dll")]
+ static extern bool AllowSetForegroundWindow(int pid);
  public static void Open(Profile p,Link link){
   if(p==null||!File.Exists(p.exe)) throw new Exception("Profile no longer found");
   var args=p.browser=="Firefox"?(p.orig=="Default browser profile"?"":"-P \""+p.orig+"\" "):"--profile-directory=\""+p.orig+"\" ";
   if(link!=null)args+="\""+link.url+"\"";else args+=p.browser=="Firefox"?"-new-window about:blank":"--new-window";
-  Process.Start(new ProcessStartInfo(p.exe,args){UseShellExecute=false});
+  // A browser may hand off to an existing profile window. Let it select and
+  // restore that window instead of activating an arbitrary window by process name.
+  using(var browser=Process.Start(new ProcessStartInfo(p.exe,args){UseShellExecute=false}))
+   if(browser!=null)AllowSetForegroundWindow(browser.Id);
  }
 }
 
